@@ -3,7 +3,7 @@
 // Phase 3: servings scaling. Timers are phase 4.
 
 import { parseRecipe, inline, esc, plain } from './parse.js';
-import { parseQuantity, formatQuantity } from './quantity.js';
+import { parseQuantity, formatQuantity, shoppingName } from './quantity.js';
 import {
   timerStore,
   detectDurations,
@@ -134,43 +134,32 @@ function renderIngredients() {
 }
 
 /**
- * The ingredient list as plain text, for pasting into a notes app at the shop.
+ * The ingredient list as plain text: names only, one per line.
  *
- * Built from state, not from the DOM, for two reasons: the rendered quantity
- * and item sit in separate elements with no space between them, and the markup
- * would come along with the text. It copies the servings currently on screen —
- * scaling the recipe and then shopping for the unscaled amounts is exactly the
- * mistake this is meant to prevent.
+ * Amounts are deliberately left behind. A shopping list is read while walking
+ * round a shop, where the only question is what goes in the basket; the
+ * quantities matter back in the kitchen, where the recipe already is. One name
+ * per line rather than a comma-separated run, because a notes app turns lines
+ * into a checklist you can tick off.
+ *
+ * Built from state rather than the DOM: quantity and item sit in separate
+ * elements with no space between them, and the markup would come along too.
  */
 function shoppingList() {
-  const meta = state.recipe.meta;
-  const factor = state.original ? state.servings / state.original : 1;
-  const title = plain(meta.title || 'Recipe');
-  const head = state.original
-    ? `${title} — ${state.servings} ${meta.yield_noun || 'servings'}`
-    : title;
-
-  const lines = [head, ''];
-  let lastGroup;
+  const seen = new Set();
+  const names = [];
 
   for (const entry of state.ingredients) {
-    if (entry.groupName !== lastGroup) {
-      lastGroup = entry.groupName;
-      if (entry.groupName) {
-        if (lines[lines.length - 1] !== '') lines.push('');
-        lines.push(`${plain(entry.groupName)}:`);
-      }
-    }
     const { parsed } = entry;
-    const text = parsed.fixed
-      ? plain(parsed.raw)
-      : `${formatQuantity(parsed, factor)} ${plain(parsed.item)}`.trim();
-    lines.push(`- ${text}`);
+    const name = shoppingName(plain(parsed.fixed ? parsed.raw : parsed.item));
+    const key = name.toLowerCase();
+    // "butter, divided" and "butter" are one line on the list, not two.
+    if (!name || seen.has(key)) continue;
+    seen.add(key);
+    names.push(name);
   }
 
-  // Worth carrying: at the shop you want the list, at home you want the recipe.
-  lines.push('', location.href);
-  return lines.join('\n');
+  return names.join('\n');
 }
 
 /**

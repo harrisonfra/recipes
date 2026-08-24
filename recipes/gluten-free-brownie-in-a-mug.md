@@ -14,7 +14,7 @@ added: 2026-08-23
 
 ## Ingredients
 
-- ¼ C+1 Tb gluten free flour blend
+- ¼ C + 1 Tb gluten free flour blend
 - 2 Tb unsweetened cocoa powder
 - ¼ tsp baking powder
 - 2 Tb sugar

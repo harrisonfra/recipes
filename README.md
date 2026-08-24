@@ -39,9 +39,11 @@ Open the live URL and add it to the Home Screen. It installs as a standalone app
 via `manifest.webmanifest`, which on iOS is also what lets the timer alarm raise
 a notification — the `Notification` API does nothing there from a normal tab.
 
-**Copy list** in the Ingredients heading puts the ingredients on the clipboard as
-plain text for a notes app, at whatever servings are currently on screen, with a
-link back to the recipe. Icons regenerate with `python tools/make_icons.py`.
+**Copy list** in the Ingredients heading puts the ingredient *names* on the
+clipboard, one per line, for pasting into a notes app as a checklist. Amounts are
+left behind on purpose: the list is read in a shop, where the only question is
+what goes in the basket, and the quantities matter back in the kitchen where the
+recipe already is. Icons regenerate with `python tools/make_icons.py`.
 
 ## Recipe file format
 

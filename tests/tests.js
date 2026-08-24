@@ -3,6 +3,7 @@
 
 import {
   parseQuantity, formatQuantity, formatNumber, tokenValue, scaleIngredient, chooseUnit,
+  shoppingName,
 } from '../assets/quantity.js';
 import { parseRecipe, inline, plain } from '../assets/parse.js';
 import {
@@ -350,6 +351,58 @@ check(G14, 'null is empty', plain(null), '');
 // The clipboard copy leans on this: the HTML path must stay escaped, the text
 // path must not, and neither may leak the other's output.
 check(G14, 'inline still escapes', inline('salt & pepper'), 'salt &amp; pepper');
+
+// ---------------------------------------------------------------- compounds
+
+const G15 = 'compound measures';
+const compound = parseQuantity('¼ C + 1 Tb milk');
+check(G15, 'not fixed', compound.fixed, false);
+check(G15, 'both halves are the quantity', compound.qtyText, '¼ C + 1 Tb');
+check(G15, 'item excludes the second unit', compound.item, 'milk');
+// ¼ cup + 1 tbsp is 15 tsp, which is 0.3125 of a cup.
+check(G15, 'summed into the leading unit', compound.low, 0.3125);
+check(G15, 'unscaled text is the file text', formatQuantity(compound, 1), '¼ C + 1 Tb');
+// The whole point: the old parser doubled the ¼ and left the 1 Tb alone.
+check(G15, 'doubles as one amount', formatQuantity(compound, 2), '10 tbsp');
+check(G15, 'halves as one amount', formatQuantity(compound, 0.5), '2½ tbsp');
+check(G15, 'no space around the plus',
+  parseQuantity('¼ C+1 Tb flour').item, 'flour');
+check(G15, 'the word plus works too',
+  parseQuantity('1 cup plus 2 tbsp cream').item, 'cream');
+check(G15, 'weights compound as well',
+  formatQuantity(parseQuantity('1 lb + 4 oz beef'), 2), '2½ lb');
+check(G15, 'uppercase C is a cup', chooseUnit(0.0625, 'C'), { unit: 'tbsp', scale: 48 / 3 });
+check(G15, 'lowercase t is still a teaspoon', chooseUnit(3, 't'), { unit: 'tbsp', scale: 1 / 3 });
+// Unsummable halves are left fixed: an unscaled amount is a nuisance, a
+// wrongly scaled one ruins the dish.
+check(G15, 'mixed ladders stay fixed', parseQuantity('1 cup + 2 oz cheese').fixed, true);
+check(G15, 'unknown second unit stays fixed', parseQuantity('1 cup + 2 bags x').fixed, true);
+check(G15, 'a range plus a compound stays fixed',
+  parseQuantity('2-3 tbsp + 1 tsp water').fixed, true);
+check(G15, 'plush is not plus', parseQuantity('2 cups plush toys').item, 'plush toys');
+
+// ------------------------------------------------------------- shopping name
+
+const G16 = 'shopping names';
+check(G16, 'plain name survives', shoppingName('pecan halves'), 'pecan halves');
+check(G16, 'drops a measure word', shoppingName('dash of vanilla'), 'vanilla');
+check(G16, 'drops an article and a measure word',
+  shoppingName('a pinch of kosher salt'), 'kosher salt');
+check(G16, 'drops a kitchen note', shoppingName('butter, divided'), 'butter');
+check(G16, 'drops to taste', shoppingName('salt to taste'), 'salt');
+check(G16, 'drops optional', shoppingName('orange zest, optional'), 'orange zest');
+check(G16, 'keeps a name that merely contains a note word',
+  shoppingName('dashi stock'), 'dashi stock');
+// A line the author marked fixed keeps its amount in the raw text, so the
+// shopping name has to strip one here as well.
+check(G16, 'drops a fixed line’s amount',
+  shoppingName('2–3 tbsp water'), 'water');
+check(G16, 'drops a plain amount', shoppingName('1 cup pecan halves'), 'pecan halves');
+check(G16, 'a number with no unit is part of the name',
+  shoppingName('2% milk'), '2% milk');
+check(G16, 'unrecognised unit is part of the name',
+  shoppingName('2 large eggs'), '2 large eggs');
+check(G16, 'empty stays empty', shoppingName(''), '');
 
 // --------------------------------------------------------------------- render
 

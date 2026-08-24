@@ -82,13 +82,17 @@ const LADDERS = [
 
 const STEP_TOLERANCE = 0.02;
 
+// Unit abbreviations whose meaning depends on case.
+const AMBIGUOUS = new Set(['t', 'T']);
+
 function findRung(unitName) {
   const needle = String(unitName || '').toLowerCase();
   for (const ladder of LADDERS) {
     for (const rung of ladder) {
-      // 'T' means tablespoon and 't' teaspoon, so match those case-sensitively.
+      // 'T' means tablespoon and 't' teaspoon, so those two match case-
+      // sensitively. Nothing else is ambiguous: 'C' is a cup either way.
       const match = rung.names.some((n) =>
-        n.length === 1 ? n === unitName : n.toLowerCase() === needle
+        AMBIGUOUS.has(n) ? n === unitName : n.toLowerCase() === needle
       );
       if (match) return { ladder, rung };
     }
@@ -127,6 +131,7 @@ export function chooseUnit(value, unitName) {
 
 const NUM = `(?:\\d+\\s+\\d+\\/\\d+|\\d+\\s*[${UNI}]|\\d+\\/\\d+|[${UNI}]|\\d+(?:\\.\\d+)?)`;
 const LEADING = new RegExp(`^\\s*(${NUM})(?:\\s*(?:-|–|—|to)\\s*(${NUM}))?\\s*(.*)$`, 's');
+const SECOND = new RegExp(`^(${NUM})\\s*(.*)$`, 's');
 
 /** Numeric value of a single token: "1 1/2", "1½", "3/4", "½", "2.5", "2". */
 export function tokenValue(token) {
@@ -188,6 +193,28 @@ function pluralize(unit, value) {
 }
 
 /**
+ * Pull a leading unit off the text after a quantity, if it is one we know.
+ *
+ * The boundary admits '+' as well as whitespace so that "¼ C+1 Tb" still
+ * finds the C; without that the unit is swallowed into the item name.
+ */
+function takeUnit(text) {
+  const m = text.match(/^([A-Za-z]+)\.?(?=[\s+]|$)/);
+  if (!m) return null;
+
+  const candidate = m[1];
+  const rest = text.slice(m[0].length);
+
+  if (ABBREVIATIONS.has(candidate) || ABBREVIATIONS.has(candidate.toLowerCase())) {
+    return { unit: candidate, unitIsWord: false, rest };
+  }
+  if (WORDS.has(candidate.toLowerCase())) {
+    return { unit: candidate, unitIsWord: true, rest };
+  }
+  return null;
+}
+
+/**
  * Split an ingredient line into a quantity part and an item part.
  *
  * `fixed` means "render this untouched". Note this deviates from the original
@@ -211,7 +238,7 @@ export function parseQuantity(raw, annotations = {}) {
   const m = text.match(LEADING);
   if (!m) return base;
 
-  const low = tokenValue(m[1]);
+  let low = tokenValue(m[1]);
   const high = m[2] ? tokenValue(m[2]) : null;
   if (low === null || low <= 0) return base;
 
@@ -219,17 +246,28 @@ export function parseQuantity(raw, annotations = {}) {
   let unit = null;
   let unitIsWord = false;
 
-  const firstWord = rest.match(/^([A-Za-z]+)\.?(\s+|$)/);
-  if (firstWord) {
-    const candidate = firstWord[1];
-    if (ABBREVIATIONS.has(candidate) || ABBREVIATIONS.has(candidate.toLowerCase())) {
-      unit = candidate;
-      rest = rest.slice(firstWord[0].length);
-    } else if (WORDS.has(candidate.toLowerCase())) {
-      unit = candidate;
-      unitIsWord = true;
-      rest = rest.slice(firstWord[0].length);
-    }
+  const taken = takeUnit(rest);
+  if (taken) ({ unit, unitIsWord, rest } = taken);
+
+  // Compound measures: "¼ C + 1 Tb" is one amount written in two units,
+  // because a quarter cup plus a tablespoon has no name of its own. Summing
+  // them into the leading unit is the only safe reading -- scaling only the
+  // first half gives "½ C + 1 Tb", which looks right and is wrong. When
+  // the two halves cannot be summed (different ladders, an unknown unit, a
+  // range) the line is left fixed, per the contract at the top of this file.
+  const plus = rest.match(/^\s*(?:\+|plus\b)\s*/i);
+  if (plus) {
+    const second = rest.slice(plus[0].length).match(SECOND);
+    const addend = second ? tokenValue(second[1]) : null;
+    const other = second ? takeUnit(second[2]) : null;
+    const here = unit ? findRung(unit) : null;
+    const there = other ? findRung(other.unit) : null;
+
+    if (!here || !there || here.ladder !== there.ladder) return base;
+    if (addend === null || addend <= 0 || high !== null) return base;
+
+    low += (addend * there.rung.base) / here.rung.base;
+    rest = other.rest;
   }
 
   // The original text of the quantity, so an unscaled render is byte-identical
@@ -263,6 +301,31 @@ export function formatQuantity(parsed, factor = 1) {
 
   if (unit) out += ` ${unitIsWord ? pluralize(unit, high ?? low) : unit}`;
   return out;
+}
+
+/**
+ * The bare name of an ingredient, for a shopping list.
+ *
+ * A list you read while walking round a shop wants "milk", not "1/4 C + 1 Tb"
+ * and not "milk, divided" -- the amount and the prep note are both instructions
+ * for the kitchen, not for the shop. Only leading measure-words and trailing
+ * kitchen notes are removed; the name itself is never guessed at.
+ */
+export function shoppingName(text) {
+  let out = String(text || '').trim();
+
+  // A line marked fixed still carries its amount in the text -- "2-3 tbsp
+  // water" -- so strip a leading measure here too. Only when a unit we know
+  // follows the number, so that "2% milk" keeps its name.
+  const measured = out.match(LEADING);
+  if (measured) {
+    const taken = takeUnit(measured[3] || '');
+    if (taken) out = taken.rest.trim();
+  }
+  out = out.replace(/^(?:an?|some)\s+/i, '');
+  out = out.replace(/^(?:pinch|dash|splash|handful|drizzle|sprinkle|squeeze|knob)(?:es|s)?\s+of\s+/i, '');
+  out = out.replace(/,?\s+(?:to\s+taste|as\s+needed|for\s+serving|for\s+garnish|for\s+dusting|optional|divided\s+use|divided)\.?$/i, '');
+  return out.trim();
 }
 
 /** Convenience: whole line at a scale factor, as `{ qty, item }`. */

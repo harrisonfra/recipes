@@ -195,9 +195,14 @@ phase 6. Two things make it work:
   unit (its fractional part rounds to zero) and a third of a teaspoon gets
   described as a fraction of a cup.
 
-**Known limitation.** There are no compound measures. Halving `⅓ cup` gives
+**Compound input** (phase 12). A recipe that says `¼ C + 1 Tb` means one amount
+written in two units, and the two halves are summed into the leading unit before
+anything scales. See section 12.
+
+**Known limitation.** Compound *output* is still absent. Halving `⅓ cup` gives
 `8 tsp`, which is measurable but clunky; a cookbook would write `2 tbsp + 2 tsp`.
-Adding compound output is the next real improvement to this code.
+The reading side now exists, so this is a formatting job rather than a parsing
+one.
 
 ### UI
 
@@ -462,9 +467,9 @@ it is the difference between a timer that can notify and one that cannot.
 
 **Copy list.** `shoppingList()` in `recipe.js` builds plain text from `state`,
 not from the DOM: the rendered quantity and item are separate elements with no
-space between them, and the markup would come along with the text. It copies the
-servings currently on screen — scaling a recipe and then shopping for the
-unscaled amounts is the mistake it exists to prevent.
+space between them, and the markup would come along with the text.
+
+It copies names only, one per line — see section 12.
 
 `plain()` in `parse.js` is the text-mode sibling of `inline()`: same inline
 markdown, resolved to text rather than HTML, and deliberately *not* escaped,
@@ -474,3 +479,68 @@ there is a test asserting `inline()` still escapes.
 The clipboard write has two paths, because the async API is unavailable on
 insecure origins and on older iOS. Neither is awaited before the write, which
 would break the user-gesture requirement Safari enforces.
+
+## 12. Compound measures, and a list you can shop from
+
+Two things a real recipe exposed, both in
+`recipes/gluten-free-brownie-in-a-mug.md`, which calls for `¼ C + 1 Tb` of
+flour and the same again of milk.
+
+### Reading a compound measure
+
+`¼ C + 1 Tb` is a single amount written in two units, because a quarter cup
+plus a tablespoon has no name of its own. The parser used to take the `¼ C`
+and leave the rest in the item name, so doubling produced `½ C + 1 Tb`: the
+first half scaled, the second silently did not. That is worse than not scaling
+at all, because it looks right. Correct is `10 tbsp`.
+
+`parseQuantity` now sums the two halves into the leading unit before anything
+else happens — `¼ cup + 1 tbsp` is 15 tsp, so 0.3125 cup — and `chooseUnit`
+steps the scaled result back to whatever is measurable. Unscaled output is still
+the file's own text, byte for byte, so nothing changes at ×1.
+
+Three supporting changes:
+
+- **`takeUnit()`** replaces the inline unit-matching inside `parseQuantity`, and
+  its boundary admits `+` as well as whitespace. Without that, `¼ C+1 Tb` (no
+  spaces, as the source recipe writes it) loses the `C` into the item name.
+- **`findRung()` treats only `t`/`T` as case-sensitive.** Those two are genuinely
+  ambiguous — teaspoon and tablespoon. `C` is a cup either way, and treating
+  every one-letter unit as case-sensitive meant `¼ C` never found its ladder.
+- **Anything that cannot be summed is left fixed.** Different ladders
+  (`1 cup + 2 oz`), an unknown second unit, or a range (`2–3 tbsp + 1 tsp`) all
+  fall back to passing the line through untouched, per the contract at the top of
+  `quantity.js`. An unscaled amount is a nuisance; a wrongly scaled one ruins the
+  dish.
+
+### A list of names, not amounts
+
+**Copy list** now copies ingredient names only, one per line:
+
+```
+gluten free flour blend
+unsweetened cocoa powder
+baking powder
+sugar
+```
+
+A shopping list is read while walking round a shop, where the only question is
+what goes in the basket. The amounts matter in the kitchen, where the recipe
+already is — carrying them to the shop is noise around the one word being
+looked for. One name per line rather than a comma-separated run, because a notes
+app turns lines into a checklist you can tick off.
+
+`shoppingName()` in `quantity.js` does the trimming, and trims only what it can
+name: a leading measure (`2–3 tbsp water` → `water`, needed because a line
+marked `<!-- fixed -->` keeps its amount in the raw text), a leading measure-word
+(`dash of vanilla` → `vanilla`), and a trailing kitchen note (`butter, divided`
+→ `butter`). It never guesses at the name itself: `2% milk` keeps its number,
+because that number is part of what you are looking for on the shelf. Names are
+de-duplicated, so an ingredient listed twice as `divided` is one line.
+
+The title, the servings and the link back to the recipe are gone from the copied
+text. They were defensible — the link especially — but they are not
+ingredients, and the ask was ingredients.
+
+**Tests:** 194 assertions, adding groups G15 (compound measures) and G16
+(shopping names).
