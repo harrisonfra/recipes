@@ -76,12 +76,30 @@ shape of the lines and says so — that is the case to check with `--dry-run`.
 Open the live URL and add it to the Home Screen. It installs as a standalone app
 via `manifest.webmanifest`, which on iOS is also what lets the timer alarm raise
 a notification — the `Notification` API does nothing there from a normal tab.
+Icons regenerate with `python tools/make_icons.py`.
 
 **Copy list** in the Ingredients heading puts the ingredient *names* on the
 clipboard, one per line, for pasting into a notes app as a checklist. Amounts are
 left behind on purpose: the list is read in a shop, where the only question is
 what goes in the basket, and the quantities matter back in the kitchen where the
-recipe already is. Icons regenerate with `python tools/make_icons.py`.
+recipe already is.
+
+## Cook mode
+
+**Start cooking** opens a layer over the recipe: one step filling the screen, a
+rail across the top showing how much is left, and any timer on that step as
+numerals you can read from the sink.
+
+| | |
+| --- | --- |
+| Next / previous step | the arrows, `←` `→`, or a swipe sideways |
+| Recipe details | **ⓘ** — description, notes, and the ingredients at whatever the servings stepper currently says |
+| Out | **✕**, `Esc`, or **Finish** on the last step |
+
+Moving forward ticks the step behind you, so the ticks on the page and the rail
+in here are the same state. Reopen it and you start at the first step that is not
+ticked. It holds a wake lock while open, so the screen does not sleep between
+steps, and it stays open across a reload.
 
 ## Recipe file format
 

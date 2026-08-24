@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A personal recipe collection with scalable ingredients, step timers, and a hands-free cook mode.">
-  <meta name="theme-color" content="#EDF0EE" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0F1413" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6F5F2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131211" media="(prefers-color-scheme: dark)">
   <title>Recipes</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="./manifest.webmanifest">
@@ -16,25 +16,40 @@
   <meta name="apple-mobile-web-app-title" content="Recipes">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
   <link rel="stylesheet" href="./assets/app.css">
 </head>
 <body>
-  <main class="wrap" id="recipe-index">
-    <header class="index-head">
-      <h1 class="index-title">Recipes</h1>
-      <p class="index-sub" id="count">Loading…</p>
+  <main class="wrap home" id="recipe-index">
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">½</span>
+        <span class="brand-name">Recipes</span>
+      </div>
+      <h1 class="masthead-title">Recipes worth keeping</h1>
+      <p class="masthead-sub">A personal collection. Every one scales to the number of people at the table, times its own steps, and reads hands-free from across the counter.</p>
     </header>
 
     <div class="controls">
       <label class="field">
         <span class="field-label">Search</span>
-        <input type="search" id="search" placeholder="name, ingredient, source" autocomplete="off">
+        <span class="field-icon" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="7" cy="7" r="4.5"></circle><path d="M10.4 10.4 14 14" stroke-linecap="round"></path>
+          </svg>
+        </span>
+        <input type="search" id="search" placeholder="Search by name, source or tag" autocomplete="off">
       </label>
       <label class="field field-sort">
         <span class="field-label">Sort</span>
+        <span class="field-icon" aria-hidden="true">
+          <svg viewBox="0 0 12 8" width="11" height="8" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M1.5 2 6 6.2 10.5 2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </span>
         <select id="sort"></select>
       </label>
+      <p class="count" id="count">Loading…</p>
     </div>
 
     <div class="tagbar" id="tagbar"></div>

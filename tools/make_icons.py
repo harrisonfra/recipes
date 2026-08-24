@@ -28,10 +28,10 @@ except ImportError:
 
 OUT = Path(__file__).resolve().parent.parent / "assets"
 
-# Light-palette --accent and --ground from app.css. Icons do not follow the
-# system theme, so they are pinned to the light pair, which reads on both.
-BG = "#17594A"
-FG = "#EDF0EE"
+# Light-palette --ink and --ground from app.css. Icons do not follow the
+# system theme, so they are pinned to one pair, which reads on both.
+BG = "#1A1917"
+FG = "#F6F5F2"
 GLYPH = "\u00bd"
 
 # Georgia first, to match the favicon. The fallbacks keep this runnable off

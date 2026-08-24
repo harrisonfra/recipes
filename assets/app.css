@@ -1,42 +1,58 @@
 /* app.css — shared styles.
-   Palette is the same prep-station set used in the plan: cool grey-green
-   neutrals, enamel pine for structure, timer amber reserved for phase 4. */
+
+   The look is a recipe card: one raised, rounded surface on a quiet ground,
+   set in a literary serif over a plain grotesque. Warm neutrals rather than
+   grey, one ember accent held back for heat and scaling, and a single
+   high-contrast fill for the one button that starts the cooking.
+
+   Colour lives only in the token blocks below. Every component reads tokens,
+   so the dark theme is a palette swap and not a second stylesheet. */
 
 :root {
-  --ground:    #EDF0EE;
-  --surface:   #F8FAF9;
-  --sunk:      #E3E8E6;
-  --ink:       #131A18;
-  --ink-2:     #5D6C67;
-  --ink-3:     #84948E;
-  --rule:      #D4DCD9;
-  --rule-soft: #E1E7E5;
-  --accent:    #17594A;
-  --heat:      #B44E13;
-  --heat-sunk: #F5E7DA;
+  --ground:    #F6F5F2;
+  --surface:   #FFFFFF;
+  --sunk:      #EDEBE5;
+  --raise:     #FFFFFF;
+  --ink:       #1A1917;
+  --ink-2:     #5F5B54;
+  --ink-3:     #6F6A62;
+  --rule:      #E3E0D8;
+  --rule-soft: #EEECE6;
+  --accent:    #A9502A;
+  --accent-2:  #FBEDE4;
+  --shadow:    0 1px 2px rgba(26, 25, 23, 0.04), 0 8px 24px -12px rgba(26, 25, 23, 0.16);
+  --shadow-lift: 0 2px 4px rgba(26, 25, 23, 0.05), 0 16px 32px -16px rgba(26, 25, 23, 0.22);
 
-  --f-ui:    "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-head:  "IBM Plex Serif", Georgia, "Times New Roman", serif;
-  --f-mono:  "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --f-ui:   "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-head: "Newsreader", Georgia, "Times New Roman", serif;
+
+  --r-card: 22px;
+  --r-pill: 999px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --ground:    #0F1413;
-    --surface:   #161D1B;
-    --sunk:      #1C2523;
-    --ink:       #E5ECE9;
-    --ink-2:     #9BAAA4;
-    --ink-3:     #6F7F79;
-    --rule:      #27312E;
-    --rule-soft: #1E2725;
-    --accent:    #5FBFA6;
-    --heat:      #E5934E;
-    --heat-sunk: #2C2018;
+    --ground:    #131211;
+    --surface:   #1D1C1A;
+    --sunk:      #272623;
+    --raise:     #232220;
+    --ink:       #F3F1EB;
+    --ink-2:     #A9A49B;
+    --ink-3:     #8B867E;
+    --rule:      #2E2D29;
+    --rule-soft: #252421;
+    --accent:    #E0916A;
+    --accent-2:  #2C221C;
+    --shadow:    0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 28px -14px rgba(0, 0, 0, 0.7);
+    --shadow-lift: 0 2px 6px rgba(0, 0, 0, 0.45), 0 20px 40px -18px rgba(0, 0, 0, 0.8);
   }
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Cook mode locks the page behind it. Reserving the gutter up front stops
+   the layout jumping sideways by a scrollbar's width as it opens. */
+html { scrollbar-gutter: stable; }
 
 body {
   background: var(--ground);
@@ -45,137 +61,193 @@ body {
   font-size: 1.0625rem;
   line-height: 1.6;
   -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
 }
 
 .wrap {
-  max-width: 44rem;
+  max-width: 46rem;
   margin: 0 auto;
-  padding: 1.5rem 1.25rem 5rem;
+  padding: 1.25rem 1rem 5rem;
 }
 
 a { color: var(--accent); }
 
-.back {
-  display: inline-block;
-  font-family: var(--f-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* Uppercase micro-labels, used for every section head and field label. */
+.sec-head,
+.field-label,
+.timer-from,
+.eyebrow {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* ---------- shared controls ---------- */
+
+.chip {
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-pill);
+  background: none;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.chip:hover { border-color: var(--ink-3); color: var(--ink); }
+.chip[hidden] { display: none; }
+
+/* The one filled control on the page: high contrast, full width, unmissable
+   with a wet hand at arm's length. */
+.primary {
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+  width: 100%;
+  padding: 1rem 1.25rem;
+  border: none;
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  color: var(--ground);
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.15s;
+}
+.primary:hover { opacity: 0.88; }
+.primary:active { transform: scale(0.99); }
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink-3);
+  font: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.icon-btn:hover { background: var(--sunk); color: var(--ink); }
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 500;
   text-decoration: none;
   color: var(--ink-3);
   padding: 0.35rem 0;
 }
-.back:hover { color: var(--accent); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.back:hover { color: var(--ink); }
 
-/* ---------- recipe header ---------- */
+/* A recipe's thumbnail. The initials are always there underneath: a picture
+   hotlinked from someone else's site can fail to arrive without ever firing an
+   error, and a blank tile is worse than a plain one. */
+.thumb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--sunk);
+  color: var(--ink-3);
+  font-family: var(--f-head);
+  font-weight: 500;
+  border-radius: 10px;
+  flex: none;
+}
+.thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 
-.head { display: grid; gap: 0.85rem; padding-bottom: 1.75rem; }
+/* ---------- the recipe card ---------- */
+
+.recipe {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow);
+  padding: clamp(1.25rem, 4.5vw, 2.25rem);
+  display: grid;
+  gap: 1.75rem;
+}
+
+.head { display: grid; gap: 0.75rem; }
 
 .title {
   font-family: var(--f-head);
-  font-size: clamp(2rem, 6vw, 2.9rem);
-  font-weight: 600;
-  line-height: 1.1;
+  font-size: clamp(2rem, 6.5vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.08;
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
-.desc { color: var(--ink-2); max-width: 42ch; }
+/* "8 ingredients · 5 steps" — the shape of the recipe, before the detail. */
+.head-count {
+  font-size: 0.95rem;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  margin-top: -0.35rem;
+}
+
+.desc { color: var(--ink-2); max-width: 46ch; }
 
 .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .tag {
-  font-family: var(--f-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 500;
   color: var(--ink-2);
   background: var(--sunk);
-  padding: 0.22rem 0.5rem;
-  border-radius: 2px;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--r-pill);
 }
 
+/* Times run as one quiet line rather than a table of stat blocks. */
 .meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 2rem;
-  padding-top: 0.6rem;
-  border-top: 1px solid var(--rule);
-  font-family: var(--f-mono);
+  gap: 0.15rem 0.9rem;
+  font-size: 0.9rem;
+  color: var(--ink-2);
   font-variant-numeric: tabular-nums;
 }
-.meta > div { display: grid; gap: 0.1rem; padding-top: 0.55rem; }
-.meta dt {
-  font-size: 0.66rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.meta > div { display: flex; gap: 0.35rem; align-items: baseline; }
+.meta > div + div::before {
+  content: "·";
   color: var(--ink-3);
+  margin-right: 0.55rem;
 }
-.meta dd { font-size: 0.88rem; font-weight: 500; }
+.meta dt { color: var(--ink-3); }
+.meta dd { font-weight: 500; }
 
 /* ---------- panels ---------- */
 
-.panel { display: grid; gap: 0.9rem; padding: 2rem 0 0; }
+.panel { display: grid; gap: 0.85rem; }
 
-.sec-head {
-  font-family: var(--f-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--accent);
-  padding-bottom: 0.5rem;
-  border-bottom: 2px solid var(--ink);
-}
+.sec-head { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; }
 
 .group {
   font-family: var(--f-head);
-  font-size: 1.05rem;
-  font-weight: 600;
-  padding-top: 0.5rem;
-}
-
-/* ---------- ingredients ---------- */
-
-.ings { list-style: none; display: grid; }
-
-.ing {
-  display: grid;
-  grid-template-columns: minmax(5rem, max-content) 1fr;
-  gap: 0 1.15rem;
-  padding: 0.6rem 0;
-  border-bottom: 1px solid var(--rule-soft);
-}
-.ing:last-child { border-bottom: none; }
-
-/* Quantities are the one column that benefits from lining up. */
-.qty {
-  font-family: var(--f-mono);
-  font-size: 0.92rem;
-  font-variant-numeric: tabular-nums;
+  font-size: 1.15rem;
   font-weight: 500;
-  padding-top: 0.06em;
+  padding-top: 0.9rem;
 }
-
-/* Lines with no parseable quantity get the full width. */
-.ing.fixed .item { grid-column: 1 / -1; }
-
-/* Once scaled, the numbers are no longer what the file says — say so. */
-.is-scaled .qty { color: var(--accent); }
-
-.badge {
-  font-family: var(--f-mono);
-  font-size: 0.63rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--heat);
-  border: 1px solid currentColor;
-  border-radius: 2px;
-  padding: 0.12rem 0.4rem;
-  vertical-align: 0.15em;
-  margin-left: 0.6rem;
-}
+.group:first-child { padding-top: 0; }
 
 /* ---------- servings scaler ---------- */
 
@@ -183,196 +255,201 @@ a { color: var(--accent); }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem 1rem;
-  padding: 0.15rem 0 0.5rem;
+  gap: 0.6rem 0.85rem;
+  padding-top: 0.35rem;
+}
+
+.scaler-label {
+  font-size: 0.95rem;
+  color: var(--ink-2);
+  margin-right: 0.1rem;
 }
 
 .stepper {
   display: flex;
-  align-items: stretch;
+  align-items: center;
   border: 1px solid var(--rule);
-  border-radius: 3px;
-  background: var(--surface);
-  overflow: hidden;
+  border-radius: var(--r-pill);
+  background: var(--raise);
 }
 
 /* Named distinctly from the `.step` list item below — an earlier `.step`
    here collided with it and inherited its grid and border. */
 .stepper-btn {
   font: inherit;
-  font-size: 1.15rem;
+  font-size: 1.25rem;
   line-height: 1;
-  min-width: 2.6rem;
-  padding: 0.45rem 0.6rem;
+  min-width: 2.75rem;
+  height: 2.5rem;
   border: none;
+  border-radius: var(--r-pill);
   background: none;
   color: var(--ink-2);
   cursor: pointer;
 }
-.stepper-btn:hover { background: var(--sunk); color: var(--ink); }
-.stepper-btn:active { background: var(--rule-soft); }
+.stepper-btn:hover { color: var(--ink); background: var(--sunk); }
 
 .stepper-value {
   display: flex;
   align-items: baseline;
-  gap: 0.35rem;
-  padding: 0.45rem 0.15rem;
-  border-left: 1px solid var(--rule);
-  border-right: 1px solid var(--rule);
-  min-width: 7.5rem;
   justify-content: center;
+  gap: 0.35rem;
+  min-width: 2.5rem;
+  padding: 0 0.15rem;
 }
 .stepper-value output {
-  font-family: var(--f-mono);
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
-.stepper-noun {
-  font-size: 0.82rem;
-  color: var(--ink-2);
-}
 
 .quick { display: flex; gap: 0.4rem; }
+.quick .chip { font-size: 0.8rem; padding: 0.35rem 0.7rem; }
 
-.chip {
-  font-family: var(--f-mono);
-  font-size: 0.78rem;
-  padding: 0.4rem 0.65rem;
+/* ---------- ingredients ---------- */
+
+.ings { list-style: none; display: grid; gap: 0.1rem; }
+
+.ing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.45rem;
+  padding: 0.3rem 0;
+  line-height: 1.5;
+}
+
+/* Amount and name read as one sentence, the way they are said out loud. */
+.qty {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.item { color: var(--ink-2); }
+
+/* Once scaled, the numbers are no longer what the file says — say so. */
+.is-scaled .qty { color: var(--accent); }
+
+.badge {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--accent-2);
+  border-radius: var(--r-pill);
+  padding: 0.15rem 0.55rem;
+}
+.badge[hidden] { display: none; }
+
+/* A section-head button: quiet until wanted. */
+.badge-btn {
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
   border: 1px solid var(--rule);
-  border-radius: 3px;
+  border-radius: var(--r-pill);
   background: none;
-  color: var(--ink-2);
+  padding: 0.2rem 0.6rem;
   cursor: pointer;
 }
-.chip:hover { border-color: var(--accent); color: var(--accent); }
-.chip.reset { border-style: dashed; }
-.chip[hidden] { display: none; }
+.badge-btn:hover { color: var(--ink); border-color: var(--ink-3); }
+.badge-btn[hidden] { display: none; }
+.badge-btn.is-done { color: var(--accent); border-color: var(--accent); }
+
+.sec-head .badge-btn:last-child { margin-left: auto; }
 
 /* ---------- steps ---------- */
 
-.steps { list-style: none; display: grid; gap: 0.25rem; }
+.steps { list-style: none; display: grid; gap: 0.15rem; }
 
 .step {
   display: grid;
-  grid-template-columns: 2rem 1fr;
-  gap: 0 1rem;
-  padding: 0.95rem 0;
-  border-bottom: 1px solid var(--rule-soft);
+  grid-template-columns: 1.9rem 1fr;
+  gap: 0 0.9rem;
+  padding: 0.7rem 0;
 }
-.step:last-child { border-bottom: none; }
 
 /* The step number doubles as the done-tick: a big, unambiguous target for
    someone with one hand in a bowl. */
 .step-check {
   display: grid;
   place-items: center;
-  width: 2rem;
-  height: 2rem;
-  margin-top: 0.05rem;
+  width: 1.9rem;
+  height: 1.9rem;
+  margin-top: 0.15rem;
   padding: 0;
   border: 1px solid var(--rule);
   border-radius: 50%;
   background: none;
   cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
 }
-.step-check:hover { border-color: var(--accent); }
+.step-check:hover { border-color: var(--ink-3); }
 
 .step-n {
   grid-area: 1 / 1;
-  font-family: var(--f-mono);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--accent);
+  color: var(--ink-2);
 }
 
 .step-tick {
   grid-area: 1 / 1;
-  font-size: 1rem;
+  font-size: 0.9rem;
   line-height: 1;
   color: var(--ground);
   opacity: 0;
 }
 
-.step.is-done .step-check { background: var(--accent); border-color: var(--accent); }
+.step.is-done .step-check { background: var(--ink); border-color: var(--ink); }
 .step.is-done .step-n { opacity: 0; }
 .step.is-done .step-tick { opacity: 1; }
-
 .step.is-done .step-title,
 .step.is-done .step-text { color: var(--ink-3); }
-.step.is-done .step-title { text-decoration: line-through; }
-
-.badge-btn {
-  font-family: var(--f-mono);
-  font-size: 0.63rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-  border: 1px dashed var(--rule);
-  border-radius: 2px;
-  background: none;
-  padding: 0.12rem 0.4rem;
-  margin-left: 0.6rem;
-  vertical-align: 0.15em;
-  cursor: pointer;
-}
-.badge-btn:hover { color: var(--accent); border-color: var(--accent); }
-.badge-btn[hidden] { display: none; }
-
-/* Solid rather than dashed: Reset undoes something, Copy does something. */
-.badge-btn.copy { border-style: solid; color: var(--ink-2); }
-.badge-btn.is-done {
-  color: var(--accent);
-  border-color: var(--accent);
-  background: var(--sunk);
-}
-
-.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 
 .step-body { display: grid; gap: 0.3rem; min-width: 0; }
 
 .step-title {
   font-family: var(--f-head);
-  font-size: 1.05rem;
-  font-weight: 600;
-  line-height: 1.3;
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.25;
 }
 
 .step-text { color: var(--ink-2); }
 
 /* ---------- timers ---------- */
 
-.timer-row { display: flex; flex-wrap: wrap; gap: 0.4rem; padding-top: 0.15rem; }
+.timer-row { display: flex; flex-wrap: wrap; gap: 0.4rem; padding-top: 0.3rem; }
 
 .timer-chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  font-family: var(--f-mono);
-  font-size: 0.78rem;
+  gap: 0.45rem;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
-  padding: 0.32rem 0.6rem;
+  padding: 0.3rem 0.75rem;
   border: 1px solid var(--rule);
-  border-radius: 3px;
-  background: var(--surface);
+  border-radius: var(--r-pill);
+  background: none;
   color: var(--ink-2);
   cursor: pointer;
 }
-.timer-chip:hover { border-color: var(--heat); color: var(--heat); }
-.timer-chip .timer-text { min-width: 3.1rem; text-align: left; }
+.timer-chip:hover { border-color: var(--accent); color: var(--accent); }
+.timer-chip .timer-text { min-width: 3.2rem; text-align: left; }
+.timer-chip .timer-icon { font-size: 0.75em; line-height: 1; }
 
-.timer-chip.is-running {
-  border-color: var(--heat);
-  color: var(--heat);
-  font-weight: 600;
-}
+.timer-chip.is-running { border-color: var(--accent); color: var(--accent); }
 .timer-chip.is-done {
-  border-color: var(--heat);
-  background: var(--heat);
-  color: var(--ground);
-  font-weight: 600;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--surface);
 }
 
 .timer-bar {
@@ -380,12 +457,12 @@ a { color: var(--accent); }
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 20;
+  z-index: 80;
   display: flex;
   flex-direction: column;
   gap: 1px;
   background: var(--rule);
-  border-top: 2px solid var(--heat);
+  border-top: 1px solid var(--rule);
   max-height: 40vh;
   overflow-y: auto;
   /* Installed to the Home Screen there is no browser chrome below this bar,
@@ -399,11 +476,11 @@ a { color: var(--accent); }
   grid-template-columns: 1fr auto auto;
   align-items: center;
   gap: 0 1rem;
-  padding: 0.65rem 1.25rem;
+  padding: 0.7rem 1.25rem;
   background: var(--surface);
 }
 
-.timer-info { display: grid; gap: 0.1rem; min-width: 0; }
+.timer-info { display: grid; gap: 0.05rem; min-width: 0; }
 
 .timer-label {
   font-size: 0.9rem;
@@ -412,48 +489,42 @@ a { color: var(--accent); }
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.timer-from {
-  font-family: var(--f-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
+.timer-from { font-size: 0.62rem; }
 
 .timer-readout {
-  font-family: var(--f-mono);
-  font-size: 1.15rem;
-  font-weight: 600;
+  font-family: var(--f-head);
+  font-size: 1.4rem;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
   color: var(--ink);
 }
 .timer-card.is-done .timer-readout {
+  font-family: var(--f-ui);
   font-size: 0.85rem;
   font-weight: 500;
-  color: var(--heat);
+  color: var(--accent);
 }
-.timer-card.is-done { background: var(--heat-sunk); }
+.timer-card.is-done { background: var(--accent-2); }
 
 .timer-dismiss {
-  font-family: var(--f-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 0.4rem 0.7rem;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.45rem 0.9rem;
   border: 1px solid var(--rule);
-  border-radius: 3px;
+  border-radius: var(--r-pill);
   background: none;
   color: var(--ink-2);
   cursor: pointer;
 }
-.timer-dismiss:hover { border-color: var(--heat); color: var(--heat); }
+.timer-dismiss:hover { border-color: var(--accent); color: var(--accent); }
 
 /* A finished timer pulses until dismissed, unless that is unwelcome. */
 @media (prefers-reduced-motion: no-preference) {
   .timer-card.is-done { animation: timer-pulse 1.6s ease-in-out infinite; }
 }
 @keyframes timer-pulse {
-  0%, 100% { background: var(--heat-sunk); }
+  0%, 100% { background: var(--accent-2); }
   50%      { background: var(--surface); }
 }
 
@@ -462,156 +533,461 @@ body:has(.timer-bar:not([hidden])) .wrap { padding-bottom: 9rem; }
 
 /* ---------- notes ---------- */
 
-.notes { display: grid; gap: 0.55rem; padding-left: 1.1rem; color: var(--ink-2); }
+.notes { display: grid; gap: 0.5rem; padding-left: 1.1rem; color: var(--ink-2); }
 .notes li::marker { color: var(--ink-3); }
 
 .source {
-  padding-top: 2.5rem;
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   color: var(--ink-3);
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--rule-soft);
 }
+.source a { color: var(--ink-2); }
 
-/* ---------- index ---------- */
+/* ---------- home ---------- */
 
-.index-head { display: grid; gap: 0.5rem; padding-bottom: 1.5rem; }
-.index-title {
+.masthead { display: grid; gap: 0.6rem; padding: 1rem 0 2rem; }
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-bottom: 0.35rem;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--ground);
   font-family: var(--f-head);
-  font-size: clamp(1.9rem, 6vw, 2.6rem);
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  font-size: 1rem;
+  line-height: 1;
+  padding-bottom: 0.1em;
 }
-.index-sub { color: var(--ink-2); font-size: 0.98rem; }
+.brand-name { font-weight: 600; font-size: 0.95rem; letter-spacing: 0.01em; }
 
-/* ---------- index controls ---------- */
+.masthead-title {
+  font-family: var(--f-head);
+  font-size: clamp(2.1rem, 7vw, 3.1rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.masthead-sub {
+  color: var(--ink-2);
+  max-width: 44ch;
+}
+
+/* ---------- home controls ---------- */
 
 .controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.85rem 1rem;
-  padding-bottom: 1.1rem;
+  align-items: center;
+  gap: 0.6rem;
+  padding-bottom: 1rem;
 }
 
-.field { display: grid; gap: 0.3rem; flex: 1 1 14rem; }
-.field-sort { flex: 0 1 12rem; }
+.field { position: relative; display: flex; flex: 1 1 15rem; }
+.field-sort { flex: 0 1 11rem; }
 
 .field-label {
-  font-family: var(--f-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-3);
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .field input,
 .field select {
   font: inherit;
   font-size: 0.95rem;
-  padding: 0.5rem 0.65rem;
+  width: 100%;
+  padding: 0.65rem 0.95rem;
   color: var(--ink);
   background: var(--surface);
   border: 1px solid var(--rule);
-  border-radius: 3px;
-  width: 100%;
+  border-radius: var(--r-pill);
+  appearance: none;
 }
+.field input { padding-left: 2.4rem; }
+.field select { padding-right: 2rem; cursor: pointer; }
 .field input:focus-visible,
-.field select:focus-visible { border-color: var(--accent); }
+.field select:focus-visible { border-color: var(--accent); outline-offset: 1px; }
 .field input::placeholder { color: var(--ink-3); }
+.field input::-webkit-search-cancel-button { filter: grayscale(1) opacity(0.5); }
+
+/* Decorative glyphs, positioned rather than set as button content so the
+   real controls keep their whole hit area. */
+.field-icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  color: var(--ink-3);
+  line-height: 0;
+  pointer-events: none;
+}
+.field > .field-icon { left: 0.9rem; }
+.field-sort > .field-icon { left: auto; right: 0.95rem; }
+
+.count {
+  font-size: 0.85rem;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  margin-left: auto;
+  padding-left: 0.5rem;
+}
 
 .tagbar {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  padding-bottom: 1.5rem;
+  padding-bottom: 1.75rem;
 }
 .tagbar:empty { display: none; }
 
 .tag-toggle {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 0.4rem;
-  font-family: var(--f-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 0.3rem 0.55rem;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 0.35rem 0.8rem;
   border: 1px solid var(--rule);
-  border-radius: 2px;
+  border-radius: var(--r-pill);
   background: none;
   color: var(--ink-2);
   cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
-.tag-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.tag-toggle:hover { border-color: var(--ink-3); color: var(--ink); }
 .tag-toggle.is-on {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--ink);
+  border-color: var(--ink);
   color: var(--ground);
 }
 
 .tag-count {
   font-size: 0.9em;
   font-variant-numeric: tabular-nums;
-  opacity: 0.6;
+  opacity: 0.55;
 }
 
-.cards { list-style: none; display: grid; gap: 0; border-top: 2px solid var(--ink); }
+/* ---------- recipe cards ---------- */
+
+.cards {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+  gap: 1rem;
+}
 
 .card a {
   display: grid;
-  gap: 0.3rem;
-  padding: 1.1rem 0;
-  border-bottom: 1px solid var(--rule);
+  grid-template-rows: auto 1fr;
+  height: 100%;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow);
+  overflow: hidden;
   text-decoration: none;
   color: inherit;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
-.card a:hover .card-title { color: var(--accent); }
+.card a:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+  border-color: var(--ink-3);
+}
+
+.card-thumb {
+  aspect-ratio: 16 / 10;
+  border-bottom: 1px solid var(--rule-soft);
+  border-radius: 0;
+  font-size: 1.9rem;
+  letter-spacing: 0.02em;
+}
+
+.card-body { display: grid; gap: 0.3rem; padding: 0.95rem 1.1rem 1.1rem; align-content: start; }
 
 .card-title {
   font-family: var(--f-head);
-  font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1.25;
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
-.card-desc { color: var(--ink-2); font-size: 0.95rem; }
+.card-desc {
+  color: var(--ink-2);
+  font-size: 0.92rem;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
 .card-meta {
-  font-family: var(--f-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.8rem;
   color: var(--ink-3);
   font-variant-numeric: tabular-nums;
+  padding-top: 0.25rem;
 }
 
 /* ---------- states ---------- */
 
-.state { display: grid; gap: 0.6rem; padding: 3rem 0; }
-.state-title { font-family: var(--f-head); font-size: 1.6rem; font-weight: 600; }
+.state { display: grid; gap: 0.6rem; padding: 3rem 0; justify-items: start; }
+.state-title { font-family: var(--f-head); font-size: 1.7rem; font-weight: 500; }
 .state-detail { color: var(--ink-2); }
 
-/* ---------- cook mode ---------- */
+/* ---------- cook mode ----------
 
-/* Bigger type, less chrome — the page as read from across the counter. */
-body.cook-mode {
-  font-size: 1.22rem;
-  line-height: 1.65;
+   A different mode of reading, not a bigger version of the page: one step at a
+   time, filling the screen, legible from across the counter. The page beneath
+   keeps its scroll position and its state — this is a layer over it. */
+
+body.cook-open { overflow: hidden; }
+
+.cook {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  background: var(--ground);
+  padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
 }
-body.cook-mode .desc,
-body.cook-mode .tags,
-body.cook-mode .meta,
-body.cook-mode .source,
-body.cook-mode .back { display: none; }
+.cook[hidden] { display: none; }
 
-body.cook-mode .head { padding-bottom: 1rem; }
-body.cook-mode .toolbar { justify-content: flex-end; }
-body.cook-mode .title { font-size: clamp(1.7rem, 5vw, 2.2rem); }
-body.cook-mode .step { padding: 1.4rem 0; }
-body.cook-mode .step-check { width: 2.6rem; height: 2.6rem; }
-body.cook-mode .step { grid-template-columns: 2.6rem 1fr; }
-body.cook-mode .ing { padding: 0.85rem 0; }
-body.cook-mode .qty { font-size: 1.05rem; }
-body.cook-mode .timer-chip { font-size: 0.92rem; padding: 0.45rem 0.8rem; }
-body.cook-mode #cook-toggle { border-color: var(--accent); color: var(--accent); }
+.cook-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.85rem;
+}
+.cook-head .thumb { width: 2.1rem; height: 2.1rem; font-size: 0.8rem; border-radius: 8px; }
 
-/* ---------- print ---------- */
+.cook-title {
+  font-size: 1rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-right: auto;
+}
+
+/* One segment per step: where you are, and how much is left, at a glance. */
+.cook-progress {
+  display: flex;
+  gap: 0.3rem;
+  padding: 0.35rem 1rem 0.6rem;
+}
+.cook-seg {
+  flex: 1;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--rule);
+  transition: background 0.2s;
+}
+.cook-seg.is-on { background: var(--ink); }
+
+.cook-stage {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem 1.5rem 2rem;
+  overflow-y: auto;
+  text-align: center;
+}
+
+.cook-step-title {
+  font-family: var(--f-head);
+  font-size: clamp(1.9rem, 7.5vw, 2.6rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  max-width: 20ch;
+}
+
+.cook-step-text {
+  font-size: clamp(1.05rem, 4.4vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 34ch;
+  text-wrap: pretty;
+}
+/* A step with no title of its own leads with its prose instead. */
+.cook-step-text.is-lead {
+  font-family: var(--f-head);
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  line-height: 1.25;
+  color: var(--ink);
+  max-width: 22ch;
+}
+
+.cook-timers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  padding-top: 0.75rem;
+}
+
+/* The timer is the loudest thing on a cooking screen: numerals big enough to
+   read from the sink, and one round control under them. */
+.cook .timer-chip {
+  flex-direction: column-reverse;
+  gap: 1.1rem;
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--ink);
+}
+.cook .timer-chip:hover { color: var(--ink); }
+.cook .timer-chip .timer-text {
+  font-family: var(--f-head);
+  font-size: clamp(2.6rem, 13vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  min-width: 0;
+  text-align: center;
+}
+.cook .timer-chip .timer-icon {
+  display: grid;
+  place-items: center;
+  width: 4.25rem;
+  height: 4.25rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--ground);
+  font-size: 1.15rem;
+  transition: transform 0.15s;
+}
+.cook .timer-chip:active .timer-icon { transform: scale(0.95); }
+.cook .timer-chip.is-running .timer-text,
+.cook .timer-chip.is-done .timer-text { color: var(--ink); }
+.cook .timer-chip.is-done {
+  background: none;
+  color: var(--accent);
+}
+.cook .timer-chip.is-done .timer-text { color: var(--accent); }
+.cook .timer-chip.is-done .timer-icon { background: var(--accent); color: var(--surface); }
+
+/* The timer bar is fixed above this layer on purpose — a clock started three
+   steps ago still has to be visible. Give the footer room to sit clear of it. */
+body.cook-open:has(.timer-bar:not([hidden])) .cook-foot { padding-bottom: 5.5rem; }
+
+.cook-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem 1.25rem;
+}
+
+.round-btn {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0 0 0.1em;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--raise);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.round-btn:hover:not(:disabled) { color: var(--ink); border-color: var(--ink-3); }
+.round-btn:disabled { opacity: 0.35; cursor: default; }
+
+.cook-count {
+  font-size: 0.9rem;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The last screen swaps the forward arrow for the way out. */
+.cook-done {
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  color: var(--ground);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cook-stage > * { animation: rise 0.28s ease both; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- details sheet ---------- */
+
+.sheet-back {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(0, 0, 0, 0.45);
+}
+.sheet-back[hidden] { display: none; }
+
+.sheet {
+  position: fixed;
+  inset: 2.75rem 0 0;
+  z-index: 91;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: var(--ground);
+  border-radius: 18px 18px 0 0;
+  border-top: 1px solid var(--rule);
+  overflow: hidden;
+}
+.sheet[hidden] { display: none; }
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.85rem;
+}
+.sheet-title {
+  font-size: 1rem;
+  font-weight: 600;
+  flex: 1;
+  text-align: center;
+  /* Balances the close button so the title sits truly centred. */
+  padding-right: 2.25rem;
+}
+
+.sheet-body {
+  overflow-y: auto;
+  padding: 0.5rem 1.5rem 3rem;
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+.sheet-body .desc { max-width: 60ch; }
+.sheet-body .sec-head { padding-bottom: 0.4rem; }
 
 /* ---------- touch ----------
 
@@ -625,56 +1001,43 @@ body.cook-mode #cook-toggle { border-color: var(--accent); color: var(--accent);
 @media (pointer: coarse) {
   .step { grid-template-columns: 2.75rem 1fr; }
   .step-check { width: 2.75rem; height: 2.75rem; }
+  .step-n { font-size: 0.95rem; }
 
   .chip,
   .timer-chip,
-  .badge-btn {
+  .badge-btn,
+  .timer-dismiss {
     min-height: 2.75rem;
-    min-width: 2.75rem;
-    padding-top: 0.6rem;
-    padding-bottom: 0.6rem;
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
   }
+  .badge-btn { display: inline-flex; align-items: center; }
 
-  /* The heading buttons are inline in an h2; centring them stops the taller
-     box from dragging the baseline around. */
-  .badge-btn {
-    display: inline-flex;
-    align-items: center;
-    vertical-align: middle;
-  }
-
-  .stepper-btn {
-    min-width: 3rem;
-    min-height: 2.75rem;
-  }
+  .stepper-btn { min-width: 3rem; height: 2.75rem; }
 
   /* The tag filters sit shoulder to shoulder in a wrapping row, so they are the
      easiest thing on the site to mis-tap. */
-  .tag-toggle {
-    min-height: 2.75rem;
-    padding-top: 0.7rem;
-    padding-bottom: 0.7rem;
-    align-items: center;
-  }
+  .tag-toggle { min-height: 2.75rem; }
 
-  #search,
-  #sort { min-height: 2.75rem; }
+  .icon-btn { width: 2.75rem; height: 2.75rem; }
+  #search, #sort { min-height: 2.75rem; }
 
-  /* Cook mode is already the large layout; keep it ahead of the coarse
-     baseline rather than letting the two sizes converge. */
-  body.cook-mode .step { grid-template-columns: 3.25rem 1fr; }
-  body.cook-mode .step-check { width: 3.25rem; height: 3.25rem; }
+  /* Cook mode sets its own, larger targets — exempt it from the baseline. */
+  .cook .timer-chip { min-height: 0; padding: 0; }
 }
+
+/* ---------- print ---------- */
 
 @media print {
   :root {
-    --ground: #fff; --surface: #fff; --sunk: #f2f2f2;
+    --ground: #fff; --surface: #fff; --sunk: #f2f2f2; --raise: #fff;
     --ink: #000; --ink-2: #333; --ink-3: #666;
     --rule: #bbb; --rule-soft: #ddd;
-    --accent: #000; --heat: #000;
+    --accent: #000; --accent-2: #f2f2f2;
+    --shadow: none; --shadow-lift: none;
   }
 
-  .toolbar,
+  .back,
   .scaler .quick,
   .stepper-btn,
   .timer-row,
@@ -682,16 +1045,20 @@ body.cook-mode #cook-toggle { border-color: var(--accent); color: var(--accent);
   .controls,
   .tagbar,
   .badge-btn,
+  .primary,
+  .cook,
+  .sheet,
+  .sheet-back,
   .phase-note { display: none !important; }
 
   .wrap { max-width: none; padding: 0; }
+  .recipe { border: none; box-shadow: none; padding: 0; }
 
   /* The stepper collapses to a plain statement of what was scaled to. */
   .stepper { border: none; }
-  .stepper-value { border: none; padding: 0; justify-content: flex-start; }
 
   .step, .ing, .card { break-inside: avoid; }
-  .sec-head { border-bottom: 1px solid #000; }
+  .sec-head { border-bottom: 1px solid #000; padding-bottom: 0.35rem; }
 
   /* Attribution is worth keeping on paper, so print the URL behind it. */
   .source a::after { content: " (" attr(href) ")"; font-size: 0.85em; }
@@ -699,11 +1066,10 @@ body.cook-mode #cook-toggle { border-color: var(--accent); color: var(--accent);
 
 .phase-note {
   margin-top: 3rem;
-  padding: 0.8rem 1rem;
-  border-top: 2px solid var(--heat);
+  padding: 0.9rem 1.1rem;
+  border-radius: 12px;
   background: var(--sunk);
-  font-family: var(--f-mono);
-  font-size: 0.74rem;
+  font-size: 0.8rem;
   line-height: 1.6;
   color: var(--ink-2);
 }

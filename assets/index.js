@@ -96,11 +96,20 @@ if (root) {
     return m ? `${h} hr ${m} min` : `${h} hr`;
   }
 
+  /** Two initials, for a recipe that has no picture of its own. */
+  function initials(title) {
+    const words = String(title || '?').split(/\s+/).filter(Boolean);
+    const letters =
+      words.length > 1 ? words[0][0] + words[words.length - 1][0] : words[0].slice(0, 2);
+    return letters.toUpperCase();
+  }
+
   function renderCards(list) {
     if (!list.length) {
       els.results.innerHTML = `
         <div class="state">
-          <p class="state-detail">Nothing matches that.</p>
+          <h2 class="state-title">Nothing matches that</h2>
+          <p class="state-detail">Try a different word, or drop a tag.</p>
           <p><button type="button" class="chip" id="clear">Clear filters</button></p>
         </div>`;
       return;
@@ -115,16 +124,34 @@ if (root) {
           .filter(Boolean)
           .join(' · ');
 
+        const title = recipe.title || recipe.slug;
+        // Images are hotlinked from the source site, so any one of them can go
+        // away — sometimes without ever firing an error. The initials sit under
+        // the picture rather than waiting to replace it.
+        const image = recipe.image
+          ? `<img src="${esc(recipe.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
+          : '';
+        const thumb = `<span class="thumb card-thumb" aria-hidden="true">${esc(
+          initials(title)
+        )}${image}</span>`;
+
         return `
         <li class="card">
           <a href="./recipe.html?r=${encodeURIComponent(recipe.slug)}">
-            <span class="card-title">${esc(recipe.title || recipe.slug)}</span>
-            ${recipe.description ? `<span class="card-desc">${esc(recipe.description)}</span>` : ''}
-            ${meta ? `<span class="card-meta">${esc(meta)}</span>` : ''}
+            ${thumb}
+            <span class="card-body">
+              <span class="card-title">${esc(title)}</span>
+              ${recipe.description ? `<span class="card-desc">${esc(recipe.description)}</span>` : ''}
+              ${meta ? `<span class="card-meta">${esc(meta)}</span>` : ''}
+            </span>
           </a>
         </li>`;
       })
       .join('')}</ul>`;
+
+    for (const img of els.results.querySelectorAll('.card-thumb img')) {
+      img.addEventListener('error', () => img.remove());
+    }
   }
 
   function renderTags() {

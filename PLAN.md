@@ -428,6 +428,9 @@ to names. Done; see section 12.
 **10 — Paste in.** A fourth door into `scrape.py` for recipe text with no URL
 behind it. Done; see section 13.
 
+**11 — Redesign.** The card look, and cook mode as a layer rather than a type
+scale. Done; see section 14.
+
 **Optional later:** a service worker for offline access on bad kitchen wifi.
 
 ---
@@ -610,3 +613,74 @@ leaves it alone, and the output is a text file to read before committing.
 - The three writers that produce tracked files now pass `newline="\n"`. On
   Windows `write_text` emits CRLF, `.gitattributes` normalizes it back on
   commit, and git prints a warning about it every single time.
+
+---
+
+## 14. The redesign, and cook mode as a layer
+
+The site worked and read like a document: rules under every heading, a mono
+label on every field, quantities in their own aligned column. The reference for
+this pass was a recipe widget on a phone — a raised card, one accent of
+contrast, and a cook mode that fills the screen with a single step. Three of the
+four screenshots behind this change were of that cook mode, which is the tell:
+the ask was mostly about the mode, not the page.
+
+### What the look actually changed to
+
+- **One surface.** The recipe is a card — `--surface`, a 22px radius, a hairline
+  border, one soft shadow — on a quieter ground. The home page is a grid of the
+  same card.
+- **Warm neutrals, one accent.** The old cool grey-green and enamel pine are
+  gone. Neutrals carry a slight warm bias, and the ember `--accent` is spent in
+  exactly three places: timers, scaled quantities, links.
+- **The primary action is contrast, not colour.** `Start cooking` is `--ink`
+  filled, full width. It is the only filled control on the page, so it cannot be
+  confused with anything else.
+- **Serif for names, grotesque for everything else.** Newsreader sets titles,
+  step titles and the timer numerals; Hanken Grotesk sets the rest. IBM Plex
+  Mono is gone entirely — uppercase micro-labels do the job it was doing, and
+  `font-variant-numeric: tabular-nums` keeps digits lining up without it.
+- **The quantity rejoined its ingredient.** `1 cup pecan halves` reads as one
+  line, the way it is said out loud, rather than as a table of two columns.
+  Amounts stay bold, and turn ember once they are no longer what the file says.
+
+### Cook mode
+
+It used to be a type scale: the same page with bigger text and the chrome
+hidden. It is now a layer over the page — one step a screen.
+
+- A rail of segments across the top, one per step, filled to where you are.
+- The step title in the display serif, its prose under it, and the timer as
+  numerals big enough to read from the sink with one round control beneath.
+- Forward, back, `3 of 5`, and `Finish` in place of the forward arrow on the
+  last screen. Arrow keys and a sideways swipe do the same thing.
+- **Moving on is what ticks a step.** Cook mode and the page agree about what is
+  done because there is only one set of state; open it again and it starts at
+  the first step that is not ticked.
+- An **ⓘ** sheet over the top carries the description, the notes, and a second
+  copy of the ingredients scaled to whatever the stepper currently says —
+  because the question mid-step is always "how much of that again?".
+
+Two details worth keeping in mind:
+
+- The timer bar stays **above** the cook layer on purpose. A clock started three
+  steps ago has to stay visible, so the footer takes padding to sit clear of it
+  rather than the bar being hidden.
+- `html { scrollbar-gutter: stable; }`, because cook mode locks the page behind
+  it and the layout would otherwise jump sideways by a scrollbar's width.
+
+### Contrast was measured, not eyeballed
+
+Both themes were checked against their real backgrounds. `--ink-3` failed at
+3.47:1 on light and 4.17:1 on dark — it carries every uppercase micro-label on
+the site, all of it small — so it moved to `#6F6A62` and `#8B867E`. Nothing
+below 4.5:1 remains.
+
+### The thumbnail problem
+
+Recipe images are hotlinked from the source site, so any one of them can go
+away, and — as this build found — can fail to arrive without ever firing an
+`error` event. So the initials tile is not a fallback that swaps in; it is
+always there, underneath, and the picture covers it when it loads. A broken
+image is removed on error so the letters show through.
+
