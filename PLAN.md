@@ -415,8 +415,9 @@ persistence, unit stepping, print stylesheet.
 
 **7 — Deploy.** Vercel, then verify on an actual phone in an actual kitchen.
 
-**Optional later:** a service worker for offline access on bad kitchen wifi, plus a
-web app manifest — which also improves timer-alarm reliability on iOS.
+**8 — Installable.** Web app manifest and icons. Done; see section 11.
+
+**Optional later:** a service worker for offline access on bad kitchen wifi.
 
 ---
 
@@ -428,3 +429,48 @@ web app manifest — which also improves timer-alarm reliability on iOS.
 - **Scraper breakage** on individual sites. The JSON-LD fallback plus a `--dry-run`
   review habit contains this.
 - **iOS background audio.** Genuinely constrained by the platform, not by the code.
+
+---
+
+## 11. Installable, and the shopping list
+
+**Manifest.** `manifest.webmanifest` at the repo root, `display: standalone`,
+`start_url` and `scope` both `./` so they resolve under the Pages subpath rather
+than to the domain root.
+
+Icons are PNG because SVG icon support is still uneven and iOS ignores SVG for
+`apple-touch-icon` outright. `tools/make_icons.py` regenerates all four from one
+design, so the icon has a source you can edit instead of four opaque binaries.
+Three shapes, for three different masks:
+
+- **any** — rounded square, matching the favicon.
+- **maskable** — full bleed with the glyph pulled in, because Android may crop
+  to a circle inscribed in the middle 80%.
+- **apple-touch-icon** — full bleed, square-cornered, no alpha. iOS applies its
+  own rounding, so rounding it here rounds it twice, and a transparent one
+  composites on black.
+
+Installing also removes the browser chrome under the fixed timer bar, putting
+Stop under the home indicator, so the bar takes `env(safe-area-inset-bottom)`.
+That is `0` everywhere else, so it costs nothing on the web.
+
+**What the manifest is actually for.** The honest reason is not the icon. On iOS
+the `Notification` API only works from a Home Screen install, so the timer alarm
+in `timers.js` has no way to reach you from a backgrounded tab until the site is
+installed. This does not make iOS background audio reliable — nothing does — but
+it is the difference between a timer that can notify and one that cannot.
+
+**Copy list.** `shoppingList()` in `recipe.js` builds plain text from `state`,
+not from the DOM: the rendered quantity and item are separate elements with no
+space between them, and the markup would come along with the text. It copies the
+servings currently on screen — scaling a recipe and then shopping for the
+unscaled amounts is the mistake it exists to prevent.
+
+`plain()` in `parse.js` is the text-mode sibling of `inline()`: same inline
+markdown, resolved to text rather than HTML, and deliberately *not* escaped,
+since nothing downstream parses it as markup. The two must not swap places, so
+there is a test asserting `inline()` still escapes.
+
+The clipboard write has two paths, because the async API is unavailable on
+insecure origins and on older iOS. Neither is awaited before the write, which
+would break the user-gesture requirement Safari enforces.

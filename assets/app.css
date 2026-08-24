@@ -321,6 +321,14 @@ a { color: var(--accent); }
 .badge-btn:hover { color: var(--accent); border-color: var(--accent); }
 .badge-btn[hidden] { display: none; }
 
+/* Solid rather than dashed: Reset undoes something, Copy does something. */
+.badge-btn.copy { border-style: solid; color: var(--ink-2); }
+.badge-btn.is-done {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--sunk);
+}
+
 .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 
 .step-body { display: grid; gap: 0.3rem; min-width: 0; }
@@ -380,6 +388,9 @@ a { color: var(--accent); }
   border-top: 2px solid var(--heat);
   max-height: 40vh;
   overflow-y: auto;
+  /* Installed to the Home Screen there is no browser chrome below this bar,
+     so Stop sits under the home indicator. env() is 0 everywhere else. */
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 .timer-bar[hidden] { display: none; }
 
@@ -616,11 +627,20 @@ body.cook-mode #cook-toggle { border-color: var(--accent); color: var(--accent);
   .step-check { width: 2.75rem; height: 2.75rem; }
 
   .chip,
-  .timer-chip {
+  .timer-chip,
+  .badge-btn {
     min-height: 2.75rem;
     min-width: 2.75rem;
     padding-top: 0.6rem;
     padding-bottom: 0.6rem;
+  }
+
+  /* The heading buttons are inline in an h2; centring them stops the taller
+     box from dragging the baseline around. */
+  .badge-btn {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
   }
 
   .stepper-btn {

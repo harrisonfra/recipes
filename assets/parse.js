@@ -37,6 +37,19 @@ export function inline(s) {
   return out;
 }
 
+/**
+ * The same inline markdown, resolved to plain text instead of HTML — for the
+ * clipboard, where a stray `**` or a bare URL is just noise in a notes app.
+ * No escaping here: nothing downstream parses this as markup.
+ */
+export function plain(s) {
+  let out = String(s ?? '');
+  out = out.replace(/\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g, '$1');
+  out = out.replace(/\*\*([^*]+)\*\*/g, '$1');
+  out = out.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1$2');
+  return out.replace(/\s+/g, ' ').trim();
+}
+
 /** Pull `<!-- ... -->` annotations off a line, returning the clean text too. */
 function extractAnnotations(line) {
   const annotations = {};

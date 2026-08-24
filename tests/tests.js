@@ -4,7 +4,7 @@
 import {
   parseQuantity, formatQuantity, formatNumber, tokenValue, scaleIngredient, chooseUnit,
 } from '../assets/quantity.js';
-import { parseRecipe, inline } from '../assets/parse.js';
+import { parseRecipe, inline, plain } from '../assets/parse.js';
 import {
   detectDurations,
   parseTimerAnnotation,
@@ -332,6 +332,24 @@ check(G12, 'tag counts, most common first', tagCounts(CATALOG).slice(0, 2),
   [{ tag: 'dessert', count: 2 }, { tag: 'nuts', count: 2 }]);
 check(G12, 'total minutes', totalMinutes(CATALOG[0]), 25);
 check(G12, 'no times means null', totalMinutes(CATALOG[2]), null);
+
+// --------------------------------------------------------------------- plain
+
+const G14 = 'plain text';
+check(G14, 'passes plain text through', plain('pecan halves'), 'pecan halves');
+check(G14, 'unwraps bold', plain('**pecan** halves'), 'pecan halves');
+check(G14, 'unwraps italic', plain('*pecan* halves'), 'pecan halves');
+check(G14, 'keeps link text, drops url',
+  plain('[demerara sugar](https://example.com/sugar)'), 'demerara sugar');
+check(G14, 'link with parens in the url',
+  plain('[praline](https://en.wikipedia.org/wiki/Praline_(confection))'), 'praline');
+check(G14, 'does not escape, unlike inline', plain('salt & pepper'), 'salt & pepper');
+check(G14, 'collapses whitespace', plain('kosher   salt'), 'kosher salt');
+check(G14, 'trims', plain('  butter  '), 'butter');
+check(G14, 'null is empty', plain(null), '');
+// The clipboard copy leans on this: the HTML path must stay escaped, the text
+// path must not, and neither may leak the other's output.
+check(G14, 'inline still escapes', inline('salt & pepper'), 'salt &amp; pepper');
 
 // --------------------------------------------------------------------- render
 

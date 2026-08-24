@@ -2,7 +2,7 @@
 //
 // Phase 3: servings scaling. Timers are phase 4.
 
-import { parseRecipe, inline, esc } from './parse.js';
+import { parseRecipe, inline, esc, plain } from './parse.js';
 import { parseQuantity, formatQuantity } from './quantity.js';
 import {
   timerStore,
@@ -131,6 +131,93 @@ function renderIngredients() {
   }
   if (lastGroup !== undefined) parts.push('</ul>');
   return parts.join('');
+}
+
+/**
+ * The ingredient list as plain text, for pasting into a notes app at the shop.
+ *
+ * Built from state, not from the DOM, for two reasons: the rendered quantity
+ * and item sit in separate elements with no space between them, and the markup
+ * would come along with the text. It copies the servings currently on screen —
+ * scaling the recipe and then shopping for the unscaled amounts is exactly the
+ * mistake this is meant to prevent.
+ */
+function shoppingList() {
+  const meta = state.recipe.meta;
+  const factor = state.original ? state.servings / state.original : 1;
+  const title = plain(meta.title || 'Recipe');
+  const head = state.original
+    ? `${title} — ${state.servings} ${meta.yield_noun || 'servings'}`
+    : title;
+
+  const lines = [head, ''];
+  let lastGroup;
+
+  for (const entry of state.ingredients) {
+    if (entry.groupName !== lastGroup) {
+      lastGroup = entry.groupName;
+      if (entry.groupName) {
+        if (lines[lines.length - 1] !== '') lines.push('');
+        lines.push(`${plain(entry.groupName)}:`);
+      }
+    }
+    const { parsed } = entry;
+    const text = parsed.fixed
+      ? plain(parsed.raw)
+      : `${formatQuantity(parsed, factor)} ${plain(parsed.item)}`.trim();
+    lines.push(`- ${text}`);
+  }
+
+  // Worth carrying: at the shop you want the list, at home you want the recipe.
+  lines.push('', location.href);
+  return lines.join('\n');
+}
+
+/**
+ * Two paths, because the async clipboard API is unavailable on insecure
+ * origins and on older iOS. Neither is awaited before the write, which would
+ * break the user-gesture requirement Safari enforces.
+ */
+async function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      /* fall through to the selection method */
+    }
+  }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
+let copyRevert = null;
+
+function wireCopy() {
+  const btn = document.getElementById('copy-ings');
+  if (!btn) return;
+  btn.addEventListener('click', async () => {
+    const ok = await copyText(shoppingList());
+    btn.textContent = ok ? 'Copied' : 'Copy failed';
+    btn.classList.toggle('is-done', ok);
+    clearTimeout(copyRevert);
+    copyRevert = setTimeout(() => {
+      btn.textContent = 'Copy list';
+      btn.classList.remove('is-done');
+    }, 2000);
+  });
 }
 
 /**
@@ -458,6 +545,8 @@ function render(recipe) {
         <h2 class="sec-head">
           Ingredients
           <span class="badge" id="scale-badge" hidden></span>
+          <button type="button" class="badge-btn copy" id="copy-ings"
+                  aria-live="polite">Copy list</button>
         </h2>
         ${renderScaler(meta)}
         <div id="ing-list"></div>
@@ -492,6 +581,7 @@ function render(recipe) {
 
   paintSteps();
   wireSteps(recipe);
+  wireCopy();
   if (cookModeWasOn()) setCookMode(true, { persist: false });
 }
 

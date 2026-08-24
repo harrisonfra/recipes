@@ -1,24 +1,7 @@
 {
   "generated": "2026-08-24T01:31:05Z",
-  "count": 3,
+  "count": 2,
   "recipes": [
-    {
-      "slug": "easy-candied-pecans",
-      "title": "Easy Candied Pecans",
-      "description": "Sweet, salty, cinnamon-spiced candied pecans made in a skillet in under 10 minutes. Egg-free and gluten-free.",
-      "tags": [
-        "snack",
-        "nuts",
-        "quick",
-        "gluten-free"
-      ],
-      "servings": 2,
-      "yield_noun": "cups",
-      "prep_minutes": 5,
-      "cook_minutes": 5,
-      "source_name": "Inspired Taste",
-      "added": "2026-08-23"
-    },
     {
       "slug": "gluten-free-brownie-in-a-mug",
       "title": "Gluten-Free Brownie in a Mug",
