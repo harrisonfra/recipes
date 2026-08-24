@@ -168,8 +168,12 @@ def main() -> int:
         print(f"index.json is current ({manifest['count']} recipes)")
         return 0
 
+    # LF explicitly: on Windows write_text emits CRLF, and every file this
+    # repo tracks is LF (see .gitattributes).
     MANIFEST.write_text(
-        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
     print(f"Wrote {MANIFEST.relative_to(ROOT)} ({manifest['count']} recipes)")
     return 0

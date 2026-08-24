@@ -422,6 +422,12 @@ persistence, unit stepping, print stylesheet.
 
 **8 — Installable.** Web app manifest and icons. Done; see section 11.
 
+**9 — Sharper amounts.** Compound measures read as one amount; Copy list trimmed
+to names. Done; see section 12.
+
+**10 — Paste in.** A fourth door into `scrape.py` for recipe text with no URL
+behind it. Done; see section 13.
+
 **Optional later:** a service worker for offline access on bad kitchen wifi.
 
 ---
@@ -544,3 +550,63 @@ ingredients, and the ask was ingredients.
 
 **Tests:** 194 assertions, adding groups G15 (compound measures) and G16
 (shopping names).
+
+## 13. Pasting a recipe in
+
+The scraper had three doors — recipe-scrapers, JSON-LD, `--manual` — and a gap
+between the second and third that was doing real work. A page with no structured
+data, a recipe behind a login, a fetch that gets a 403, a photo of a card that
+was typed up, a text message: for all of those the answer was to type the whole
+thing into `--manual` one prompt at a time.
+
+The content already exists as text. The missing door was one that accepts it.
+
+```
+python tools/scrape.py --clipboard --dry-run   # read it, then run without --dry-run
+python tools/scrape.py --paste                 # stdin
+python tools/scrape.py --text recipe.txt       # a file
+```
+
+All three land in `from_text()`, which returns the same `Recipe` the URL routes
+build. Everything downstream is unchanged: `to_markdown()`, `recipes/<slug>.md`,
+`reindex.build()`. There is one insertion path, not two.
+
+### What a copied page actually contains
+
+Not a recipe. A recipe with the page around it: `▢` checkboxes, `1x 2x 3x`
+scaling buttons, `Print Recipe Pin Recipe` run together on one line, `5 from 42
+votes`, a nutrition table, and an invitation to read nine other recipes. The
+parser is mostly a demolition job.
+
+- **`NOISE`** is a token that may repeat, since buttons arrive concatenated.
+  Anchored at both ends, so none of those words can eat an ingredient that
+  merely contains one.
+- **Sections** are found by heading — `Ingredients`, `Instructions`/`Directions`/
+  `Method`, `Notes` — plus a `skip` class (`Nutrition`, `Equipment`,
+  `You may also like`) whose only purpose is to swallow what follows it.
+- **`For the topping:`** becomes `### Topping`, which is the ingredient-group
+  syntax the renderer already reads.
+- **Card fields** (`Prep Time`, `Servings`, `Course`) are matched against a known
+  key list, in both the `Label: value` and label-on-its-own-line forms.
+
+### Two rules that keep it honest
+
+**A field has to parse or it is not a field.** `usable_meta()` requires a time to
+contain a duration and a yield to contain a digit. Without it, a note beginning
+"Makes a great gift" is read as a yield and disappears from the file — the line
+is not just misfiled, it is gone. Anything that fails the check stays content.
+
+**Guessing is announced.** With no headings at all, `split_by_shape()` takes the
+leading run of ingredient-shaped lines and calls the rest steps. That is a real
+guess, so it prints one, and `--dry-run` is documented on either side of it.
+
+Nothing here invents a quantity. Every heuristic either recognizes a line or
+leaves it alone, and the output is a text file to read before committing.
+
+### Two things fixed on the way through
+
+- `slugify()` drops apostrophes rather than turning them into a separator:
+  `Mum's Scones` is `mums-scones`, not `mum-s-scones`.
+- The three writers that produce tracked files now pass `newline="\n"`. On
+  Windows `write_text` emits CRLF, `.gitattributes` normalizes it back on
+  commit, and git prints a warning about it every single time.

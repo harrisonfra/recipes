@@ -25,13 +25,51 @@ git add recipes/ && git commit -m "Add <recipe>" && git push
 Pages redeploys on push, usually within a minute.
 
 Useful flags: `--servings N` when the source omits a yield, `--dry-run` to print
-without writing, `--slug NAME` to override the generated filename, and `--manual`
-to hand-write a recipe the scraper cannot read.
+without writing, `--slug NAME` to override the generated filename, `--manual` to
+hand-write a recipe, and `--clipboard` to paste one in (below).
 
 `tools/scrape.py` works with the standard library alone. Installing
 `recipe-scrapers` (`pip install -r tools/requirements.txt`) improves results on
 sites that publish no structured data — the scraper uses it when present and
 falls back to its own JSON-LD parsing when not.
+
+## Pasting a recipe in
+
+When there is no URL to scrape — a page that blocks the fetch, a recipe behind a
+login, a photo you typed up, a text from someone's mum — select the recipe, copy
+it, and run:
+
+```bash
+python tools/scrape.py --clipboard --dry-run
+```
+
+Drop `--dry-run` to write the file. The other two doors into the same parser:
+
+```bash
+python tools/scrape.py --paste            # type or pipe it into stdin
+python tools/scrape.py --text recipe.txt  # from a file
+```
+
+It reads the clipboard directly, so the usual sequence is: select the recipe on
+the page, Ctrl+C, run the command, read the markdown it prints, run it again
+without `--dry-run`.
+
+Everything after that is the URL path exactly: the same `Recipe` record, the same
+`recipes/<slug>.md`, the same `index.json` rebuild.
+
+What it copes with, because a copied page brings all of it along: checkbox and
+bullet glyphs, `1x 2x 3x` scaling buttons, `Print Recipe`, star ratings, a
+nutrition table, `Prep Time`/`Cook Time`/`Servings`/`Course` fields in either the
+`Label: value` or the label-on-its-own-line form, `For the topping:` group
+headings, numbered or unnumbered steps, steps run together in one paragraph, and
+pasted HTML instead of text.
+
+Two flags exist for pastes: `--title "Name"` when the copied text has no title
+line, and `--source URL` to record where it came from (a URL found in the text is
+used automatically).
+
+If there are no `Ingredients` / `Instructions` headings at all, it splits on the
+shape of the lines and says so — that is the case to check with `--dry-run`.
 
 ## On a phone
 
