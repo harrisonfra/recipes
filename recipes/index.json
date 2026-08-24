@@ -1,6 +1,6 @@
 {
-  "generated": "2026-08-24T00:42:58Z",
-  "count": 2,
+  "generated": "2026-08-24T01:31:05Z",
+  "count": 3,
   "recipes": [
     {
       "slug": "easy-candied-pecans",
@@ -17,6 +17,17 @@
       "prep_minutes": 5,
       "cook_minutes": 5,
       "source_name": "Inspired Taste",
+      "added": "2026-08-23"
+    },
+    {
+      "slug": "gluten-free-brownie-in-a-mug",
+      "title": "Gluten-Free Brownie in a Mug",
+      "description": "",
+      "tags": [],
+      "servings": 1,
+      "yield_noun": "mug",
+      "image": "https://www.mykitchenescapades.com/wp-content/uploads/2014/09/Untitled-design-1-225x225.jpg",
+      "source_name": "My Kitchen Escapades",
       "added": "2026-08-23"
     },
     {
