@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tests</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <style>
+    :root { color-scheme: light dark; --good: #17594A; --bad: #B4231A; --dim: #6F7F79; }
+    @media (prefers-color-scheme: dark) { :root { --good: #5FBFA6; --bad: #F0685E; } }
+    body {
+      font: 15px/1.55 ui-monospace, "SF Mono", Consolas, monospace;
+      max-width: 60rem; margin: 0 auto; padding: 2rem 1.25rem 5rem;
+    }
+    h1 { font-size: 1.3rem; margin: 0 0 0.4rem; }
+    #summary { font-size: 1.05rem; margin-bottom: 2rem; }
+    h2 {
+      font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--dim); margin: 2rem 0 0.5rem; padding-bottom: 0.35rem;
+      border-bottom: 1px solid currentColor;
+    }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li { display: grid; grid-template-columns: 1.4rem 1fr; gap: 0.5rem; padding: 0.18rem 0; }
+    li code { grid-column: 2; color: var(--bad); font-size: 0.85em; }
+    .mark { font-weight: 700; }
+    .good { color: var(--good); }
+    .bad  { color: var(--bad); }
+    li.good span:not(.mark) { color: inherit; opacity: 0.85; }
+  </style>
+</head>
+<body>
+  <h1>Recipe site tests</h1>
+  <div id="summary">running…</div>
+  <div id="out"></div>
+  <script type="module" src="./tests.js"></script>
+</body>
+</html>

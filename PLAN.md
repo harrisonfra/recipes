@@ -1,0 +1,404 @@
+# Recipe Site — Build Plan
+
+A static site that renders recipes with adjustable servings, per-step timers, and a
+cook-friendly step view. Recipes are markdown files in the repo, produced by a local
+scraper and committed to GitHub.
+
+**Stack:** plain HTML/CSS/JS, no build step · Python scraper as a local dev tool
+**Hosting:** Vercel (recommended) or GitHub Pages
+
+---
+
+## 1. Architecture
+
+Three pieces, cleanly separated:
+
+| Piece | Runs | Job |
+|---|---|---|
+| `tools/scrape.py` | your machine, on demand | URL → normalized `recipes/<slug>.md` |
+| `tools/reindex.py` | after any recipe change | all `.md` frontmatter → `recipes/index.json` |
+| the site | the browser | fetch `.md`, parse, render, scale, time |
+
+The markdown files are the single source of truth. `index.json` is a derived
+manifest and is safe to delete and regenerate at any time.
+
+### Why a manifest is required
+
+A browser cannot list a directory over HTTP. Something must tell the site which
+recipes exist. `reindex.py` writes `recipes/index.json` containing just enough
+per-recipe metadata to render the index page and run search without fetching
+every markdown file:
+
+```json
+{
+  "generated": "2026-08-23T18:40:00Z",
+  "recipes": [
+    { "slug": "praline-pecans", "title": "Praline Pecans", "tags": ["dessert","candy"],
+      "servings": 8, "prep_minutes": 5, "cook_minutes": 20, "image": null }
+  ]
+}
+```
+
+The full recipe body is only fetched when you open a recipe.
+
+### Repo layout
+
+```
+recipe-site/
+├── index.html              # recipe index / search
+├── recipe.html             # single recipe (?r=praline-pecans)
+├── assets/
+│   ├── app.css
+│   ├── index.js            # index page
+│   ├── recipe.js           # recipe page wiring
+│   ├── parse.js            # markdown -> recipe object
+│   ├── quantity.js         # parse / scale / format quantities
+│   └── timers.js           # timer engine
+├── recipes/
+│   ├── index.json          # GENERATED - do not hand-edit
+│   ├── praline-pecans.md
+│   └── easy-candied-pecans.md
+├── tools/
+│   ├── scrape.py
+│   ├── reindex.py
+│   └── requirements.txt
+├── tests/
+│   ├── test.html           # in-browser assertion runner
+│   └── fixtures/
+├── .nojekyll               # GitHub Pages only
+└── PLAN.md
+```
+
+---
+
+## 2. The recipe file format
+
+This is the contract between the scraper and the site. Get it right before
+writing anything else.
+
+```markdown
+---
+title: Praline Pecans
+slug: praline-pecans
+source: https://wearychef.com/recipe/praline-pecans-recipe/
+source_name: The Weary Chef
+servings: 8
+yield_noun: servings
+prep_minutes: 5
+cook_minutes: 20
+tags: [dessert, candy, nuts]
+image: null
+added: 2026-08-23
+---
+
+Buttery southern-style praline pecans made on the stovetop.
+
+## Ingredients
+
+- 1 cup pecan halves
+- 2 tbsp salted butter
+- ⅓ cup granulated sugar
+- ½ cup brown sugar
+- ⅓ tsp cinnamon
+- ½ tsp vanilla extract
+- ¼ tsp kosher salt
+- 2–3 tbsp water <!-- fixed -->
+
+## Steps
+
+1. **Combine sugars and spices** — Add both sugars, salt, cinnamon, and water to a saucepan over medium-high heat. Stir until well combined.
+2. **Boil the mixture** — Bring to a boil, stirring often, until smooth. <!-- timer: 3m -->
+3. **Add butter and vanilla** — Off heat, add the butter and vanilla. Stir until melted.
+4. **Add the pecans** — Stir until fully coated.
+5. **Cool and set** — Spoon onto greased foil. Let cool a few minutes. <!-- timer: 5m -->
+
+## Notes
+
+- Several reviewers found 3 tbsp water made the glaze runny; closer to 2 tbsp is better.
+- Use heavy cream instead of water for a richer praline.
+```
+
+### Design decisions
+
+**Plain markdown, no custom syntax.** Ingredients are ordinary list items. The site
+parses quantities out of them. This keeps the files readable, hand-editable, and
+correctly rendered on GitHub.
+
+**Annotations are HTML comments.** They are invisible in GitHub's rendered view but
+available to the parser:
+
+| Annotation | Effect |
+|---|---|
+| `<!-- fixed -->` | Never scale this ingredient |
+| `<!-- qty: 2 tbsp -->` | Override a mis-parsed quantity |
+| `<!-- timer: 3m -->` | Explicit timer; overrides auto-detection |
+| `<!-- notimer -->` | Suppress an auto-detected timer |
+
+**Ingredient groups** use `###` subheadings inside `## Ingredients` (e.g. `### For the glaze`).
+
+---
+
+## 3. Servings scaling
+
+The hardest correctness problem in the project. Build it with an escape hatch from day one.
+
+### Parsing
+
+`quantity.js` turns `2–3 tbsp water` into `{ low: 2, high: 3, unit: "tbsp", item: "water" }`.
+
+Cases that must work:
+
+- Integers and decimals: `2`, `1.5`
+- ASCII fractions: `1/2`, `1 1/2`
+- Unicode fractions: `½`, `1½`, `⅓`, `⅔`, `¾`, `⅛`
+- Ranges: `2-3`, `2–3` (en dash), `2 to 3`
+- No unit: `4 eggs`
+- No quantity at all: `Pinch of salt`, `Water, as needed`
+
+### Auto-fixed ingredients
+
+Treat as non-scaling without needing an annotation when the line has **no leading
+number**. That alone covers `Pinch of salt` and `Salt to taste`.
+
+> **Revised during phase 3.** The original plan also keyed off the phrases
+> `to taste`, `as needed`, `for garnish`, and `for serving`. That misfires: a
+> line like `2 tsp orange zest, optional` has a real quantity and must scale,
+> and so does `¼ tsp salt, or to taste`. The absence of a number is the honest
+> signal; the phrase is not.
+
+### Formatting back out
+
+Never render `0.3333 cup`. After scaling, snap the fractional part to the nearest
+kitchen fraction within a tolerance and render as a unicode fraction:
+
+```js
+const FRACTIONS = [
+  [0, ''], [1/8, '⅛'], [1/6, '⅙'], [1/4, '¼'], [1/3, '⅓'], [3/8, '⅜'],
+  [1/2, '½'], [5/8, '⅝'], [2/3, '⅔'], [3/4, '¾'], [7/8, '⅞'], [1, '']
+];
+```
+
+So `⅓ cup × 1.5` → `½ cup`, and `1 cup × 0.75` → `¾ cup`.
+
+**Trace amounts.** Below half of the smallest fraction, render `<⅛` rather than
+snapping up. Scaling 8 servings down to 1 turns `⅓ cup` into 0.042 cup; snapping
+that to `⅛ cup` overstates it threefold, and `¼ tsp` salt becomes four times too
+much. `<⅛ tsp` tells the cook it is a trace and never lies about the amount.
+
+**Unit stepping** (3 tsp → 1 tbsp, 4 tbsp → ¼ cup, 16 tbsp → 1 cup). Built in
+phase 6. Two things make it work:
+
+- Each unit carries the set of fractions measurable *in that unit*. ⅔ tbsp and
+  ¾ cup are both exact, but only ¾ cup is a real measure. So `2 tsp` stays as it
+  is while `12 tbsp` becomes `¾ cup`.
+- Each unit also carries a floor. Without one, a near-zero value matches every
+  unit (its fractional part rounds to zero) and a third of a teaspoon gets
+  described as a fraction of a cup.
+
+**Known limitation.** There are no compound measures. Halving `⅓ cup` gives
+`8 tsp`, which is measurable but clunky; a cookbook would write `2 tbsp + 2 tsp`.
+Adding compound output is the next real improvement to this code.
+
+### UI
+
+A stepper (`−  8 servings  +`) plus `×½` and `×2` shortcuts. Show a `scaled from 8`
+badge whenever the value differs from the file's original. Persist the chosen
+servings per recipe in `localStorage` so it survives a reload mid-cook.
+
+### Deliberately out of scope for v1
+
+Quantities embedded in step prose ("add the 2 tbsp butter") are **not** scaled.
+Auto-detecting them risks mangling temperatures, pan sizes, and times. If it turns
+out to matter, add an explicit opt-in marker later.
+
+---
+
+## 4. Timers
+
+### Detection
+
+Scan step text for durations:
+
+```
+/\b(?:about\s+|around\s+)?(\d+)(?:\s*[-–]\s*(\d+))?\s*(second|sec|minute|min|hour|hr)s?\b/i
+```
+
+`Cook, stirring, 2–3 minutes` → offer a 3:00 timer labelled `2–3 min`. Default to
+the upper bound; the cook can always stop early. `350°F` never matches because a
+time unit is required. `overnight` and `a few minutes` produce no timer, which
+is correct.
+
+> **Revised during phase 4.** Detect *every* duration in a step, not just the
+> first, capped at three chips. A step like `Boil 3 minutes, then rest 30
+> seconds` genuinely has two timers in it, and offering only the first is a
+> worse answer than offering both.
+
+### Engine requirements
+
+**Store an absolute end timestamp, never a decrementing counter.**
+
+```js
+{ id, stepIndex, label, durationMs, endsAt: Date.now() + durationMs, state }
+```
+
+Render each tick from `endsAt - Date.now()`. This is the single most important
+decision in the timer code: a counter decremented by `setInterval` drifts badly and
+breaks entirely when the phone sleeps or the tab is backgrounded. An absolute
+timestamp is correct through sleep, throttling, and a full page reload.
+
+Other requirements:
+
+- Persist active timers to `localStorage`; rehydrate on load. If `endsAt` passed
+  while the page was closed, show `finished 4 min ago` rather than silently dropping it.
+- Support multiple concurrent timers in a sticky bottom bar.
+- Alarm via WebAudio oscillator, not an audio file — no asset to load, no MIME issues.
+- Flash `document.title` so a background tab is visible in the tab strip.
+- Request Notification permission on the **first timer start**, never on page load.
+- Hold a screen wake lock while any timer runs:
+  `navigator.wakeLock.request('screen')`, re-acquired on `visibilitychange`.
+
+### Known limitation — be realistic about iOS
+
+Safari requires a user gesture to unlock an AudioContext: unlock it on the first
+"start timer" tap by playing a silent buffer. Even then, a fully backgrounded iOS
+Safari tab cannot reliably make noise. Adding a web app manifest and installing to
+the home screen improves this materially. Plan for the alarm to be reliable when
+the page is visible, and best-effort otherwise.
+
+---
+
+## 5. Client-side markdown parsing
+
+`parse.js` handles the format above in roughly 150 lines. No markdown library.
+
+The format is strict and known, so a general parser is unnecessary weight. Needed:
+frontmatter split on `---`, a small YAML subset (scalars plus `[a, b]` arrays),
+section splitting on `##`, list item extraction, and inline `**bold**`, `*italic*`,
+and links.
+
+**Escape all text before inserting it into the DOM.** Recipe content originates from
+arbitrary scraped web pages. Escape first, then apply inline formatting to the
+escaped string. The scraper strips HTML too, but do not rely on a single layer.
+
+---
+
+## 6. The scraper
+
+```bash
+python tools/scrape.py <url> [--servings N] [--slug custom] [--dry-run]
+```
+
+Cascade, most reliable first:
+
+1. **`recipe-scrapers`** (pip) — site-specific parsers covering a large set of
+   recipe sites. Verify the current package name and API before writing against it.
+2. **schema.org JSON-LD** — parse `<script type="application/ld+json">` for
+   `@type: Recipe`. Most food blogs emit this even without a dedicated parser, so
+   this fallback covers most of the long tail on its own.
+3. **Manual prompt** — interactively ask for title, servings, ingredients, steps.
+
+Normalization, applied to every path:
+
+- Strip HTML tags, collapse whitespace, normalize unicode fractions.
+- Convert ISO-8601 durations (`PT20M`) to integer minutes.
+- Slugify the title; on collision append `-2`.
+- Always record `source` and `source_name`.
+- Run `reindex.py` afterward.
+
+`--dry-run` prints the markdown to stdout instead of writing. Make reviewing before
+writing the habit — scraped step text is frequently messy.
+
+### Two flags worth deciding on up front
+
+**Copyright.** Ingredient lists are essentially facts and are not protected, but the
+prose of instructions and headnotes generally is. This is fine as a personal
+archive with attribution and a link back. It stops being fine if it becomes a
+public aggregator of other people's writing.
+
+**"Just for you" is not what a default deploy gives you.** Both GitHub Pages on a
+free account and a default Vercel project are publicly reachable by URL. If real
+privacy matters, use Vercel's Deployment Protection (password/SSO, paid plans).
+Otherwise treat the site as public and let that inform how much scraped prose you
+store verbatim.
+
+---
+
+## 7. Deployment
+
+**Vercel (recommended).** Import the repo, framework preset "Other", no build
+command, output directory = repo root. Serves at the domain root, so paths are
+simple, and you get preview deploys per commit.
+
+**GitHub Pages.** Also fine, with two gotchas:
+
+- The site is served from `https://user.github.io/repo/`, a **subpath**. Use
+  relative paths everywhere (`./recipes/index.json`, never `/recipes/index.json`)
+  or every fetch 404s in production while working perfectly on localhost.
+- Add an empty `.nojekyll` file so Jekyll does not swallow paths.
+
+Either way, fetch `index.json` with `cache: 'no-cache'` so a newly committed recipe
+appears without a hard reload.
+
+Serve locally with `python -m http.server` — opening `index.html` via `file://`
+will fail on `fetch()` due to CORS.
+
+---
+
+## 8. Testing
+
+Keep the tricky logic in pure modules with no DOM dependencies: `quantity.js`,
+the duration matcher in `timers.js`, and `parse.js`.
+
+`tests/test.html` loads those modules, runs assertions, and prints pass/fail to the
+page. No npm, no runner, consistent with the no-build choice.
+
+Cover in particular:
+
+- Every quantity format in section 3, including the unicode fractions.
+- Round-trip scaling: parse, scale by 1, format — must reproduce the original string.
+- Awkward scale factors — `×0.75`, `×1.5`, `×0.333` — for readable output.
+- Duration detection against a fixture of real step sentences, including the
+  negative cases (`350°F`, `overnight`).
+- Golden-file recipe parses in `tests/fixtures/`.
+
+For the scraper, save around ten real HTML pages as fixtures and test against those
+rather than hammering live sites.
+
+---
+
+## 9. Build order
+
+Each phase ends somewhere usable.
+
+**1 — Skeleton.** Format spec, one hand-written recipe file, `recipe.html` that
+fetches and renders it. No scaling, no timers. Proves the whole pipeline end to end
+and shakes out path and CORS issues immediately.
+
+**2 — Tooling.** `reindex.py`, then `scrape.py`. Convert the two existing pecan
+recipes into the new format as the first real test.
+
+**3 — Scaling.** `quantity.js` plus its tests, then the servings stepper. Build the
+`<!-- qty: -->` override at the same time — you will need it.
+
+**4 — Timers.** The engine, the sticky bar, the alarm, wake lock.
+
+**5 — Index page.** Search over `index.json`, tag filtering, sort by time.
+
+**6 — Polish.** Cook mode (larger type, chrome hidden), step checkboxes with
+persistence, unit stepping, print stylesheet.
+
+**7 — Deploy.** Vercel, then verify on an actual phone in an actual kitchen.
+
+**Optional later:** a service worker for offline access on bad kitchen wifi, plus a
+web app manifest — which also improves timer-alarm reliability on iOS.
+
+---
+
+## 10. Where this will actually get annoying
+
+- **Quantity parsing**, by a wide margin. Real recipe lines are inconsistent. The
+  override annotation is not a nice-to-have; it is what keeps a bad parse from
+  blocking you.
+- **Scraper breakage** on individual sites. The JSON-LD fallback plus a `--dry-run`
+  review habit contains this.
+- **iOS background audio.** Genuinely constrained by the platform, not by the code.

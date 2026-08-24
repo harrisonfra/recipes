@@ -1,0 +1,39 @@
+{
+  "generated": "2026-08-24T00:42:58Z",
+  "count": 2,
+  "recipes": [
+    {
+      "slug": "easy-candied-pecans",
+      "title": "Easy Candied Pecans",
+      "description": "Sweet, salty, cinnamon-spiced candied pecans made in a skillet in under 10 minutes. Egg-free and gluten-free.",
+      "tags": [
+        "snack",
+        "nuts",
+        "quick",
+        "gluten-free"
+      ],
+      "servings": 2,
+      "yield_noun": "cups",
+      "prep_minutes": 5,
+      "cook_minutes": 5,
+      "source_name": "Inspired Taste",
+      "added": "2026-08-23"
+    },
+    {
+      "slug": "praline-pecans",
+      "title": "Praline Pecans",
+      "description": "Buttery southern-style praline pecans made on the stovetop. Sugar and butter coat pecan halves until they harden into crunchy, candy-like clusters.",
+      "tags": [
+        "dessert",
+        "candy",
+        "nuts"
+      ],
+      "servings": 8,
+      "yield_noun": "servings",
+      "prep_minutes": 5,
+      "cook_minutes": 20,
+      "source_name": "The Weary Chef",
+      "added": "2026-08-23"
+    }
+  ]
+}

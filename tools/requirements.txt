@@ -1,0 +1,9 @@
+# Optional. tools/scrape.py works with the standard library alone, using the
+# schema.org JSON-LD that most recipe sites already publish.
+#
+# Installing this adds site-specific parsers for pages whose JSON-LD is absent
+# or malformed. Worth doing once you hit a site the fallback cannot read.
+#
+#   pip install -r tools/requirements.txt
+
+recipe-scrapers>=15.0
