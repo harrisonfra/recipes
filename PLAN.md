@@ -316,28 +316,54 @@ archive with attribution and a link back. It stops being fine if it becomes a
 public aggregator of other people's writing.
 
 **"Just for you" is not what a default deploy gives you.** Both GitHub Pages on a
-free account and a default Vercel project are publicly reachable by URL. If real
-privacy matters, use Vercel's Deployment Protection (password/SSO, paid plans).
-Otherwise treat the site as public and let that inform how much scraped prose you
-store verbatim.
+free account and a default Vercel project are publicly reachable by URL.
+**Resolved at phase 7: public.** So the copyright note above is the live
+constraint, not a hypothetical — every recipe carries attribution and a link
+back, and the right instinct when adding one is to keep the headnote short and
+the steps in your own words. See section 7.
 
 ---
 
 ## 7. Deployment
 
-**Vercel (recommended).** Import the repo, framework preset "Other", no build
-command, output directory = repo root. Serves at the domain root, so paths are
-simple, and you get preview deploys per commit.
+**Shipped: GitHub Pages**, at https://harrisonfra.github.io/recipes/ from
+`harrisonfra/recipes`, branch `main`, path `/`. The plan called for Vercel; the
+Vercel CLI is not installed on this machine and its login is interactive, while
+`gh` was already authenticated, so Pages was the path that could actually be
+driven to completion. Nothing in the site depends on the choice — it is static
+files with relative paths — so moving to Vercel later is an import, not a port.
 
-**GitHub Pages.** Also fine, with two gotchas:
+Two things Pages needs, both now in the repo:
 
-- The site is served from `https://user.github.io/repo/`, a **subpath**. Use
-  relative paths everywhere (`./recipes/index.json`, never `/recipes/index.json`)
-  or every fetch 404s in production while working perfectly on localhost.
-- Add an empty `.nojekyll` file so Jekyll does not swallow paths.
+- The site is served from `https://user.github.io/repo/`, a **subpath**. Every
+  path is relative (`./recipes/index.json`, never `/recipes/index.json`) or the
+  fetches 404 in production while working perfectly on localhost.
+- An empty `.nojekyll`, so Jekyll does not process the tree.
 
-Either way, fetch `index.json` with `cache: 'no-cache'` so a newly committed recipe
-appears without a hard reload.
+Verified on the live origin, not just localhost: correct content types (the ES
+modules must serve as `application/javascript` or the browser refuses them),
+scaling with unit stepping, a timer surviving a reload with its remaining time
+computed from `endsAt`, servings persisting, and a clean console.
+
+**The repo is public**, so the site is world-readable and indexable. That was a
+deliberate choice. The alternative, if it ever stops being the right one, is a
+private repo with Pages restricted to authenticated collaborators, which needs
+GitHub Pro.
+
+Either host: fetch `index.json` with `cache: 'no-cache'` so a newly committed
+recipe appears without a hard reload.
+
+### What the phone found
+
+Testing at 375px turned up the one thing localhost at desktop width could never
+show: the controls were mouse-sized. Step ticks were 32px, timer chips 28px, tag
+filters 27px in a dense wrapping row — all under the 44px WCAG 2.5.8 / iOS
+minimum, in the one app whose entire premise is being tapped with a wet finger.
+
+Fixed in a `@media (pointer: coarse)` block so mouse layouts stay compact rather
+than inflating everything globally. `.step-check` and `.step` share a column
+width, so they had to move together. Cook mode was bumped further, to stay ahead
+of the coarse baseline instead of converging with it.
 
 Serve locally with `python -m http.server` — opening `index.html` via `file://`
 will fail on `fetch()` due to CORS.

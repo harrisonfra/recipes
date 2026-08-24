@@ -602,6 +602,50 @@ body.cook-mode #cook-toggle { border-color: var(--accent); color: var(--accent);
 
 /* ---------- print ---------- */
 
+/* ---------- touch ----------
+
+   Measured on a phone: the step ticks came out 32px and the timer chips 28px.
+   That is fine for a mouse and wrong for the one context this site is for —
+   a wet or floury finger, at arm's length, on a counter. Coarse pointers get
+   44px targets (the WCAG 2.5.8 / iOS minimum); mouse layouts stay compact.
+
+   .step-check and .step share a column width, so they move together or the
+   number falls out of its circle. */
+@media (pointer: coarse) {
+  .step { grid-template-columns: 2.75rem 1fr; }
+  .step-check { width: 2.75rem; height: 2.75rem; }
+
+  .chip,
+  .timer-chip {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+  }
+
+  .stepper-btn {
+    min-width: 3rem;
+    min-height: 2.75rem;
+  }
+
+  /* The tag filters sit shoulder to shoulder in a wrapping row, so they are the
+     easiest thing on the site to mis-tap. */
+  .tag-toggle {
+    min-height: 2.75rem;
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+    align-items: center;
+  }
+
+  #search,
+  #sort { min-height: 2.75rem; }
+
+  /* Cook mode is already the large layout; keep it ahead of the coarse
+     baseline rather than letting the two sizes converge. */
+  body.cook-mode .step { grid-template-columns: 3.25rem 1fr; }
+  body.cook-mode .step-check { width: 3.25rem; height: 3.25rem; }
+}
+
 @media print {
   :root {
     --ground: #fff; --surface: #fff; --sunk: #f2f2f2;
