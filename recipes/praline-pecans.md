@@ -8,7 +8,7 @@ yield_noun: servings
 prep_minutes: 5
 cook_minutes: 20
 tags: [dessert, candy, nuts]
-image: null
+image: https://wearychef.com/wp-content/uploads/2022/12/Adobe_20221220_114011.jpg
 added: 2026-08-23
 ---
 

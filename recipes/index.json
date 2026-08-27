@@ -1,7 +1,35 @@
 {
-  "generated": "2026-08-27T21:19:18Z",
-  "count": 4,
+  "generated": "2026-08-27T22:50:58Z",
+  "count": 8,
   "recipes": [
+    {
+      "slug": "buttermilk-drop-biscuits",
+      "title": "Buttermilk Drop Biscuits",
+      "description": "",
+      "tags": [
+        "side dish",
+        "american"
+      ],
+      "servings": 8,
+      "yield_noun": "large biscuits",
+      "prep_minutes": 5,
+      "image": "https://www.grandpaskitchen.com/wp-content/uploads/2021/10/Biscuits_AllysonKauwe-1-scaled.jpg",
+      "source_name": "Grandpas Kitchen",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "gluten-free-banana-bread",
+      "title": "Gluten-Free Banana Bread",
+      "description": "Allergic to gluten? We got you! Our gluten-free banana bread recipe bakes two tender, moist loaves that taste just like the original.",
+      "tags": [],
+      "servings": 2,
+      "yield_noun": "loaves (12 pieces each)",
+      "prep_minutes": 20,
+      "cook_minutes": 45,
+      "image": "https://www.tasteofhome.com/wp-content/uploads/2018/01/Gluten-Free-Banana-Bread_EXPS_FT24_45495_EC_010524_1.jpg",
+      "source_name": "Taste of Home",
+      "added": "2026-08-27"
+    },
     {
       "slug": "gluten-free-brownie-in-a-mug",
       "title": "Gluten-Free Brownie in a Mug",
@@ -14,21 +42,57 @@
       "added": "2026-08-23"
     },
     {
+      "slug": "grilled-bruschetta-chicken",
+      "title": "Grilled Bruschetta Chicken",
+      "description": "Try this Grilled Bruschetta Chicken for a dose of cheesy tomato goodness! Watch this video to learn how to prepare Grilled Bruschetta Chicken today.",
+      "tags": [
+        "dinners"
+      ],
+      "servings": 4,
+      "yield_noun": "servings",
+      "cook_minutes": 10,
+      "image": "https://cdn.allotta.io/image/upload/v1697472446/dxp-images/brands/Recipes/all-recipe-assets/grilled-bruschetta-chicken/a57ee3d4e23745c6a07f5a82f1eaeb29_bveeq9.jpg",
+      "source_name": "Kraft Salad Dressing",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "grilled-fish-tacos",
+      "title": "Grilled Fish Tacos",
+      "description": "Fresh, flavorful, and healthy Grilled Fish Tacos loaded with all the best toppings, including cabbage, pico de gallo and a simple homemade white sauce, or \"crema\". Ready to eat in less than 30 minutes!",
+      "tags": [
+        "main course",
+        "mexican",
+        "fish tacos recipe",
+        "grilled fish tacos"
+      ],
+      "servings": 4,
+      "yield_noun": "servings",
+      "prep_minutes": 25,
+      "cook_minutes": 5,
+      "image": "https://tastesbetterfromscratch.com/wp-content/uploads/2018/04/Fish-Tacos-8.jpg",
+      "source_name": "Tastes Better From Scratch",
+      "added": "2026-08-27"
+    },
+    {
       "slug": "kevins-korean-bbq-style-chicken-clone-no-gochujang",
-      "title": "Kevin's Korean BBQ-Style Chicken Clone — No Gochujang",
+      "title": "Kevin's Korean BBQ-Style Chicken Clone",
       "description": "",
       "tags": [],
       "servings": 4,
       "yield_noun": "servings",
+      "image": "https://www.kevinsnaturalfoods.com/cdn/shop/files/kevin-s-natural-foods-heat-eat-entree-korean-bbq-chicken-1110457862.jpg?v=1738774561",
+      "source_name": "Kevin's Natural Foods",
       "added": "2026-08-27"
     },
     {
       "slug": "kevins-style-cilantro-lime-chicken-with-avocado-cilantro-lime-sauce",
       "title": "Kevin’s-Style Cilantro Lime Chicken with Avocado Cilantro-Lime Sauce",
-      "description": "Best with: jasmine rice Chicken: 1½ lb",
+      "description": "Creamy avocado-cilantro sauce brightens tender chicken and a simple bed of jasmine rice.",
       "tags": [],
       "servings": 4,
       "yield_noun": "servings",
+      "image": "https://www.kevinsnaturalfoods.com/cdn/shop/files/kevin-s-natural-foods-heat-eat-entree-cilantro-lime-chicken-1110457846.jpg?v=1738774549",
+      "source_name": "Kevin's Natural Foods",
       "added": "2026-08-27"
     },
     {
@@ -44,6 +108,7 @@
       "yield_noun": "servings",
       "prep_minutes": 5,
       "cook_minutes": 20,
+      "image": "https://wearychef.com/wp-content/uploads/2022/12/Adobe_20221220_114011.jpg",
       "source_name": "The Weary Chef",
       "added": "2026-08-23"
     }

@@ -1,23 +1,28 @@
 ---
 title: Kevin's Korean BBQ-Style Chicken Clone
-slug: kevins-korean-bbq-style-chicken-clone
+slug: kevins-korean-bbq-style-chicken-clone-no-gochujang
+source: https://www.kevinsnaturalfoods.com/products/korean-bbq-style-chicken
+source_name: Kevin's Natural Foods
 servings: 4
 yield_noun: servings
 prep_minutes: null
 cook_minutes: null
 tags: []
-image: null
+image: https://www.kevinsnaturalfoods.com/cdn/shop/files/kevin-s-natural-foods-heat-eat-entree-korean-bbq-chicken-1110457862.jpg?v=1738774561
 added: 2026-08-27
 ---
 
 ## Ingredients
 
-- Chicken
+### Chicken
+
 - 1½ lb boneless, skinless chicken thighs
 - 1 tbsp avocado oil
 - ½ tsp salt
 - ¼ tsp black pepper
-- Korean BBQ Sauce
+
+### Korean BBQ Sauce
+
 - ⅓ cup coconut aminos
 - 2 tbsp brown sugar
 - 1 tbsp honey
@@ -34,26 +39,24 @@ added: 2026-08-27
 - 1½ tsp cornstarch
 - 1 tbsp cold water
 
+### For serving
+
+- Cooked jasmine rice
+- Sesame seeds
+- Sliced green onion
+
 ## Steps
 
-1. Don't have red pepper flakes? Use about ⅛–¼ tsp cayenne instead. If you don't want any heat, just leave it out—the sauce will still work.
-2. Brown the chicken
-3. Cut the chicken into bite-size pieces and season with salt and pepper.
-4. Heat the avocado oil over medium-high heat. Add the chicken and let it brown undisturbed for 2–3 minutes. Flip and cook another 4–5 minutes, until nearly cooked through.
-5. Remove the chicken to a plate.
-6. Make the sauce
-7. Whisk together:
-8. coconut aminos + brown sugar + honey + rice vinegar + sesame oil + ginger + garlic + tomato paste + red pepper flakes + smoked paprika + onion powder + black pepper + water.
-9. Pour it into the hot skillet and bring it to a gentle simmer for about 2 minutes.
-10. Thicken it
-11. Mix:
-12. 1½ tsp cornstarch + 1 tbsp cold water
-13. Pour the slurry into the simmering sauce while stirring. Cook for 30–60 seconds, until glossy and slightly thickened.
-14. Finish
-15. Return the chicken to the skillet and toss thoroughly in the sauce. Let everything cook together for another 1–2 minutes.
-16. Serve over jasmine rice with sesame seeds and sliced green onion.
-17. One adjustment I'd make
-18. After thinking specifically about the Kevin's flavor, I'd actually keep the sauce less spicy rather than trying too hard to reproduce gochujang. Gochujang isn't a dominant flavor in the Kevin's-style sauce we're going for.
-19. If you have miso paste, though, there's an even better substitute:
-20. 1 tsp gochujang → ½ tsp white miso + ½ tsp tomato paste + pinch of red pepper flakes + tiny pinch of sugar.
-21. That gives you the fermented umami that tomato paste alone can't provide and would be my first-choice substitution.
+1. Cut the chicken into bite-size pieces and season with the salt and black pepper.
+2. Heat the avocado oil over medium-high heat. Add the chicken and let it brown undisturbed for 2–3 minutes. Flip and cook another 4–5 minutes, until nearly cooked through, then transfer it to a plate.
+3. Whisk together the coconut aminos, brown sugar, honey, rice vinegar, sesame oil, ginger, garlic, tomato paste, red pepper flakes, smoked paprika, onion powder, black pepper, and water.
+4. Pour the sauce into the hot skillet and bring it to a gentle simmer for about 2 minutes.
+5. Mix the cornstarch with the cold water to make a slurry.
+6. Pour the slurry into the simmering sauce while stirring. Cook for 30–60 seconds, until glossy and slightly thickened.
+7. Return the chicken to the skillet and toss thoroughly in the sauce. Let everything cook together for another 1–2 minutes.
+8. Serve over jasmine rice with sesame seeds and sliced green onion.
+
+## Notes
+
+- If you do not have red pepper flakes, use about ⅛–¼ tsp cayenne instead, or leave the heat out entirely.
+- For a closer fermented flavor, replace 1 tsp gochujang with ½ tsp white miso, ½ tsp tomato paste, a pinch of red pepper flakes, and a tiny pinch of sugar.
