@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rasterize the app icons from the same design as assets/favicon.svg.
+"""Build the PWA icon set from assets/icon-source.png.
 
 The manifest needs PNGs — SVG icons are still unevenly supported, and iOS
 ignores them for apple-touch-icon outright. Rather than commit four opaque
@@ -7,7 +7,7 @@ binaries, this regenerates them, so the icon has a source you can edit.
 
     python tools/make_icons.py
 
-Three shapes come out of one design:
+Three PWA shapes and the iOS touch icon come out of one generated source:
 
   any        rounded square, matching the favicon
   maskable   full bleed, glyph pulled in to survive Android's mask, which can
@@ -18,89 +18,55 @@ Three shapes come out of one design:
 Requires Pillow (pip install -r tools/requirements.txt).
 """
 
-import sys
 from pathlib import Path
 
 try:
-    from PIL import Image, ImageDraw, ImageFont
+    from PIL import Image, ImageDraw, ImageOps
 except ImportError:
+    import sys
     sys.exit("Pillow is required: pip install -r tools/requirements.txt")
 
 OUT = Path(__file__).resolve().parent.parent / "assets"
-
-# Light-palette --ink and --ground from app.css. Icons do not follow the
-# system theme, so they are pinned to one pair, which reads on both.
-BG = "#1A1917"
-FG = "#F6F5F2"
-GLYPH = "\u00bd"
-
-# Georgia first, to match the favicon. The fallbacks keep this runnable off
-# Windows; any serif with a real \u00bd glyph is fine.
-FONTS = [
-    r"C:\Windows\Fonts\georgia.ttf",
-    "/System/Library/Fonts/Supplemental/Georgia.ttf",
-    "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf",
-    "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf",
-]
-
-SS = 4  # supersample factor; the rounded corners alias badly without it
+SOURCE = OUT / "icon-source.png"
 
 
-def find_font():
-    for path in FONTS:
-        if Path(path).exists():
-            return path
-    sys.exit("No serif font found. Add one to FONTS in this file.")
+def render(size, radius_frac=0.0):
+    """Resize the master artwork and optionally apply transparent corners."""
+    source = Image.open(SOURCE).convert("RGB")
+    img = ImageOps.fit(source, (size, size), method=Image.Resampling.LANCZOS)
+    if not radius_frac:
+        return img
 
-
-def render(size, radius_frac, glyph_frac, font_path):
-    """One icon. radius_frac and glyph_frac are fractions of the icon's side."""
-    px = size * SS
-    img = Image.new("RGBA", (px, px), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(img)
-
-    radius = int(px * radius_frac)
-    if radius:
-        draw.rounded_rectangle([0, 0, px - 1, px - 1], radius=radius, fill=BG)
-    else:
-        draw.rectangle([0, 0, px - 1, px - 1], fill=BG)
-
-    # Center on the glyph's ink, not on its font metrics. A fraction sits high
-    # in the em box, so metric centering leaves it visibly above middle.
-    font = ImageFont.truetype(font_path, int(px * glyph_frac))
-    left, top, right, bottom = draw.textbbox((0, 0), GLYPH, font=font)
-    x = (px - (right - left)) / 2 - left
-    y = (px - (bottom - top)) / 2 - top
-    draw.text((x, y), GLYPH, font=font, fill=FG)
-
-    return img.resize((size, size), Image.LANCZOS)
-
-
-def flatten(img):
-    """Drop alpha. iOS renders a transparent apple-touch-icon on black."""
-    ground = Image.new("RGB", img.size, BG)
-    ground.paste(img, mask=img.split()[3])
-    return ground
+    alpha = Image.new("L", (size, size), 0)
+    draw = ImageDraw.Draw(alpha)
+    draw.rounded_rectangle(
+        [0, 0, size - 1, size - 1],
+        radius=int(size * radius_frac),
+        fill=255,
+    )
+    img = img.convert("RGBA")
+    img.putalpha(alpha)
+    return img
 
 
 def main():
-    font_path = find_font()
-    # name, size, corner radius, glyph size, flatten
+    if not SOURCE.exists():
+        raise SystemExit(f"Missing icon source: {SOURCE}")
+
+    # name, size, corner radius
     icons = [
-        ("icon-192.png", 192, 0.1875, 0.59, False),
-        ("icon-512.png", 512, 0.1875, 0.59, False),
-        ("icon-maskable-512.png", 512, 0.0, 0.42, False),
-        ("apple-touch-icon.png", 180, 0.0, 0.59, True),
+        ("icon-192.png", 192, 0.1875),
+        ("icon-512.png", 512, 0.1875),
+        ("icon-maskable-512.png", 512, 0.0),
+        ("apple-touch-icon.png", 180, 0.0),
     ]
-    for name, size, radius, glyph, flat in icons:
-        img = render(size, radius, glyph, font_path)
-        if flat:
-            img = flatten(img)
+    for name, size, radius in icons:
+        img = render(size, radius)
         path = OUT / name
         img.save(path, "PNG", optimize=True)
         print(f"{name:26} {size}x{size}  {path.stat().st_size:>6} bytes")
 
-    print(f"\nfont: {font_path}")
+    print(f"\nsource: {SOURCE}")
 
 
 if __name__ == "__main__":

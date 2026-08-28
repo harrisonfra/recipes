@@ -1,7 +1,54 @@
 {
-  "generated": "2026-08-27T22:50:58Z",
-  "count": 8,
+  "generated": "2026-08-28T00:00:13.498Z",
+  "count": 58,
   "recipes": [
+    {
+      "slug": "baked-orange-chicken",
+      "title": "Baked Orange Chicken",
+      "description": "Chicken pieces coated in cornstarch and egg, then baked in a sweet pineapple-orange sauce.",
+      "tags": [
+        "chicken",
+        "baked"
+      ],
+      "servings": 6,
+      "yield_noun": "servings",
+      "prep_minutes": 20,
+      "cook_minutes": 60,
+      "image": "https://therecipecritic.com/wp-content/uploads/2014/08/bakedorangechicken.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "banana-bread-recipe",
+      "title": "Banana Bread Recipe",
+      "description": "A simple banana bread made with five ripe bananas, melted butter, and all-purpose flour.",
+      "tags": [
+        "banana",
+        "bread"
+      ],
+      "servings": 8,
+      "yield_noun": "1 loaf",
+      "prep_minutes": 10,
+      "cook_minutes": 60,
+      "image": "https://sosrecipes.com/wp-content/uploads/2023/05/THE-BEST-BANANA-BREAD-RECIPE-1-735x893.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "buttercream-frosting",
+      "title": "Buttercream Frosting",
+      "description": "A simple vanilla buttercream made with softened butter, sifted powdered sugar, and cream.",
+      "tags": [
+        "frosting",
+        "buttercream"
+      ],
+      "servings": 12,
+      "yield_noun": "about 2½ cups",
+      "prep_minutes": 10,
+      "image": "https://www.dessarts.com/wp-content/uploads/2019/02/Vanilla-Buttercream_600px-480x480.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
     {
       "slug": "buttermilk-drop-biscuits",
       "title": "Buttermilk Drop Biscuits",
@@ -15,6 +62,274 @@
       "prep_minutes": 5,
       "image": "https://www.grandpaskitchen.com/wp-content/uploads/2021/10/Biscuits_AllysonKauwe-1-scaled.jpg",
       "source_name": "Grandpas Kitchen",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "cheeseburger-pie",
+      "title": "Cheeseburger Pie",
+      "description": "A ground-beef and cheddar filling that can be baked under biscuits as a pie or spread over French bread as pizza.",
+      "tags": [
+        "beef",
+        "casserole"
+      ],
+      "servings": 4,
+      "yield_noun": "pie or French bread pizza",
+      "prep_minutes": 10,
+      "cook_minutes": 20,
+      "image": "https://hips.hearstapps.com/hmg-prod/images/cheeseburger-pie-recipe-1-1660600070.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "chicken-pot-pie",
+      "title": "Chicken Pot Pie",
+      "description": "A chicken pot pie filled with potatoes, peas, carrots, and a smooth vegetable-broth sauce under a pastry crust.",
+      "tags": [
+        "chicken",
+        "casserole",
+        "pot pie"
+      ],
+      "servings": 8,
+      "yield_noun": "9-by-13-inch pot pie",
+      "prep_minutes": 25,
+      "cook_minutes": 35,
+      "image": "https://www.theseasonedmom.com/wp-content/uploads/2024/07/easy-chicken-pot-pie-7.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "chicken-tortilla-soup",
+      "title": "Chicken Tortilla Soup",
+      "description": "A chicken tortilla soup made with tomatoes, beans, green chiles, broth, and sour cream.",
+      "tags": [
+        "soup",
+        "chicken"
+      ],
+      "servings": 5,
+      "yield_noun": "about 12 cups",
+      "prep_minutes": 15,
+      "cook_minutes": 30,
+      "image": "https://d2vsf1hynzxim7.cloudfront.net/production/media/13151/responsive-images/foodnetwork-image-aa5b0199-6fd0-43c0-ae5d-7211bdbb4d22___default_616_462.webp",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "chocolate-banana-bread",
+      "title": "Chocolate Banana Bread",
+      "description": "Moist banana bread made with cocoa and semisweet chocolate chips.",
+      "tags": [
+        "banana",
+        "bread",
+        "chocolate"
+      ],
+      "servings": 8,
+      "yield_noun": "1 loaf",
+      "prep_minutes": 10,
+      "cook_minutes": 65,
+      "image": "https://www.twopeasandtheirpod.com/wp-content/uploads/2017/02/Chocolate-Banana-Bread-14.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "chocolate-caramel-domes",
+      "title": "Chocolate-Caramel Domes",
+      "description": "Chocolate cake rounds and mousse-filled chocolate shells layered with caramel and finished with chocolate drizzle.",
+      "tags": [
+        "chocolate",
+        "caramel",
+        "dessert"
+      ],
+      "servings": 6,
+      "yield_noun": "domes",
+      "prep_minutes": 60,
+      "cook_minutes": 20,
+      "image": "https://food.fnr.sndimg.com/content/dam/images/food/fullset/2018/7/30/0/FN_CHOCOLATE-CARAMEL-DOMES-OVERHEAD-SOLO-H_s4x3.jpg.rend.hgtvcom.1280.960.suffix/1532976493939.webp",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "classic-gluten-free-chocolate-chip-cookies",
+      "title": "Classic Gluten-Free Chocolate Chip Cookies",
+      "description": "Classic chocolate chip cookies made with a gluten-free flour blend and optional walnuts.",
+      "tags": [
+        "gluten-free",
+        "cookies",
+        "chocolate"
+      ],
+      "servings": 36,
+      "yield_noun": "cookies",
+      "prep_minutes": 15,
+      "cook_minutes": 13,
+      "image": "https://www.kingarthurbaking.com/sites/default/files/blog-images/2018/04/Gluten-Free-Chocolate-Chip-Cookies-9.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "creamy-green-chile-chicken-enchiladas",
+      "title": "Creamy Green Chile Chicken Enchiladas",
+      "description": "Flour tortillas filled with creamy green-chile chicken and baked under green enchilada sauce and cheese.",
+      "tags": [
+        "chicken",
+        "enchiladas",
+        "casserole"
+      ],
+      "servings": 5,
+      "yield_noun": "enchiladas",
+      "prep_minutes": 15,
+      "cook_minutes": 20,
+      "image": "https://www.norinesnest.com/wp-content/uploads/2022/02/Creamy-chicken-flour-enchiladas-2022-19-scaled.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "crustless-libbys-famous-pumpkin-pie",
+      "title": "Crustless LIBBY'S Famous Pumpkin Pie",
+      "description": "A crustless pumpkin pie made with LIBBY'S pure pumpkin and evaporated milk.",
+      "tags": [
+        "pumpkin",
+        "pie",
+        "dessert"
+      ],
+      "servings": 8,
+      "yield_noun": "pie",
+      "prep_minutes": 10,
+      "cook_minutes": 60,
+      "image": "https://therecipecritic.com/wp-content/uploads/2024/10/crustless-pumpkin-pie-1.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "dairy-free-caramel-candy",
+      "title": "Dairy-Free Caramel Candy",
+      "description": "Chewy dairy-free caramels made with vegan butter and full-fat coconut milk.",
+      "tags": [
+        "dairy-free",
+        "vegan",
+        "candy"
+      ],
+      "servings": 32,
+      "yield_noun": "caramels",
+      "prep_minutes": 5,
+      "cook_minutes": 20,
+      "image": "https://images.ricardocuisine.com/services/recipes/666537763533449b016f33.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "divan-casserole",
+      "title": "Divan Casserole",
+      "description": "A rice, chicken, and broccoli casserole with a creamy mustard sauce and optional cheese-and-breadcrumb topping.",
+      "tags": [
+        "chicken",
+        "casserole",
+        "rice"
+      ],
+      "servings": 6,
+      "yield_noun": "casserole",
+      "prep_minutes": 20,
+      "cook_minutes": 30,
+      "image": "https://www.chelseasmessyapron.com/wp-content/uploads/2014/10/Chicken-Divan-2.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "easy-broccoli-cheddar-soup",
+      "title": "Easy Broccoli Cheddar Soup",
+      "description": "A creamy broccoli cheddar soup with carrots, garlic, and a sharp cheddar finish.",
+      "tags": [
+        "soup",
+        "broccoli",
+        "cheese"
+      ],
+      "servings": 8,
+      "yield_noun": "servings",
+      "prep_minutes": 10,
+      "cook_minutes": 25,
+      "image": "https://www.oliveandmango.com/images/uploads/2023_01_06_broccoli_cheddar_soup_3.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "easy-gluten-free-breadsticks",
+      "title": "Easy Gluten-Free Breadsticks",
+      "description": "Gluten-free breadsticks topped with garlic butter, mozzarella, and Parmesan.",
+      "tags": [
+        "gluten-free",
+        "bread",
+        "side dish"
+      ],
+      "servings": 6,
+      "yield_noun": "breadsticks",
+      "prep_minutes": 90,
+      "cook_minutes": 25,
+      "image": "https://zestforbaking.com/wp-content/uploads/2023/08/gluten-free-breadsticks-after-baking.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "garlic-parmesan-mac-and-cheese",
+      "title": "Garlic Parmesan Mac and Cheese",
+      "description": "Creamy garlic Parmesan macaroni and cheese finished with a crisp breadcrumb topping.",
+      "tags": [
+        "pasta",
+        "cheese",
+        "side dish"
+      ],
+      "servings": 10,
+      "yield_noun": "servings",
+      "prep_minutes": 15,
+      "cook_minutes": 25,
+      "image": "https://kirbiecravings.com/wp-content/uploads/2017/08/garlic-parmesan-macaroni-cheese-6.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "garlic-roasted-potatoes",
+      "title": "Garlic Roasted Potatoes",
+      "description": "Crisp, golden roasted potatoes seasoned with garlic, olive oil, salt, pepper, and parsley.",
+      "tags": [
+        "potatoes",
+        "side dish"
+      ],
+      "servings": 6,
+      "yield_noun": "servings",
+      "prep_minutes": 10,
+      "cook_minutes": 55,
+      "image": "https://cafedelites.com/wp-content/uploads/2017/10/Crispy-Garlic-Roasted-Potatoes-IMAGE-27.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "gf-drop-rolls",
+      "title": "GF Drop Rolls",
+      "description": "Gluten-free drop rolls made from a thick yeast batter and baked in muffin tins.",
+      "tags": [
+        "gluten-free",
+        "bread",
+        "rolls"
+      ],
+      "servings": 16,
+      "yield_noun": "16 to 20 rolls",
+      "prep_minutes": 75,
+      "cook_minutes": 30,
+      "image": "https://www.glutenfreepalate.com/wp-content/uploads/2021/09/photo-collage-Gluten-Free-rolls-min.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "gluten-free-angel-food-cake",
+      "title": "Gluten-Free Angel Food Cake",
+      "description": "A light gluten-free angel food cake made with whipped egg whites and a delicate flour-and-sugar mixture.",
+      "tags": [
+        "gluten-free",
+        "cake"
+      ],
+      "servings": 12,
+      "yield_noun": "one 10-inch cake",
+      "prep_minutes": 15,
+      "cook_minutes": 50,
+      "image": "https://www.letthemeatgfcake.com/wp-content/uploads/2023/06/main-angel-food-cake-769x1024.jpg",
+      "source_name": "Personal cookbook photo",
       "added": "2026-08-27"
     },
     {
@@ -40,6 +355,206 @@
       "image": "https://www.mykitchenescapades.com/wp-content/uploads/2014/09/Untitled-design-1-225x225.jpg",
       "source_name": "My Kitchen Escapades",
       "added": "2026-08-23"
+    },
+    {
+      "slug": "gluten-free-brownies",
+      "title": "Gluten-Free Brownies",
+      "description": "Fudgy gluten-free brownies made with Dutch-process cocoa and an optional chocolate-chip or nut mix-in.",
+      "tags": [
+        "gluten-free",
+        "brownies",
+        "chocolate"
+      ],
+      "servings": 16,
+      "yield_noun": "brownies",
+      "prep_minutes": 20,
+      "cook_minutes": 38,
+      "image": "https://www.glutenfreepalate.com/wp-content/uploads/2019/07/Gluten-Free-Brownies-Process-1-683x1024.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "gluten-free-chocolate-cake",
+      "title": "Gluten-Free Chocolate Cake",
+      "description": "A handwritten gluten-free chocolate cake made with cocoa, milk, oil, and boiling water.",
+      "tags": [
+        "gluten-free",
+        "cake",
+        "chocolate"
+      ],
+      "servings": 8,
+      "yield_noun": "cake",
+      "prep_minutes": 10,
+      "cook_minutes": 30,
+      "image": "https://glutenfreeonashoestring.com/wp-content/uploads/2016/05/step-by-step.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "gluten-free-donuts",
+      "title": "Gluten-Free Donuts",
+      "description": "A gluten-free donut batter made with a 1-to-1 flour blend, almond milk, and a simple glaze.",
+      "tags": [
+        "gluten-free",
+        "donuts"
+      ],
+      "servings": 12,
+      "yield_noun": "donuts",
+      "image": "assets/recipe-images/gluten-free-donuts.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "gluten-free-double-chocolate-chip-cookies",
+      "title": "Gluten-Free Double Chocolate Chip Cookies",
+      "description": "Rich gluten-free double chocolate cookies made with Dutch-process cocoa and chocolate chips.",
+      "tags": [
+        "gluten-free",
+        "cookies",
+        "chocolate"
+      ],
+      "servings": 18,
+      "yield_noun": "18 cookies",
+      "prep_minutes": 15,
+      "cook_minutes": 12,
+      "image": "https://i0.wp.com/www.drlauraskitchen.com/wp-content/uploads/2016/10/Double-Chocolate-Cookies-gluten-free.5-1-754x1024.jpg?resize=754%2C1024",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "gluten-free-flour-tortillas",
+      "title": "Gluten-Free Flour Tortillas",
+      "description": "Soft gluten-free flour tortillas made with a gluten-free flour blend, Expandex, and vegetable shortening.",
+      "tags": [
+        "gluten-free",
+        "tortillas",
+        "bread"
+      ],
+      "servings": 5,
+      "yield_noun": "10 to 15 tortillas",
+      "prep_minutes": 20,
+      "cook_minutes": 15,
+      "image": "https://www.glutenfreepalate.com/wp-content/uploads/2021/01/Gluten-Free-Tortillas-3.2.jpg.webp",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "gluten-free-lemon-bars",
+      "title": "Gluten-Free Lemon Bars",
+      "description": "Bright gluten-free lemon bars with a tender shortbread crust and fresh lemon filling.",
+      "tags": [
+        "gluten-free",
+        "lemon",
+        "dessert"
+      ],
+      "servings": 16,
+      "yield_noun": "bars",
+      "prep_minutes": 30,
+      "cook_minutes": 45,
+      "image": "https://iowagirleats.com/wp-content/uploads/2021/04/Gluten-Free-Lemon-Bars-iowagirleats-09_srgb.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "gluten-free-lemon-cake",
+      "title": "Gluten-Free Lemon Cake",
+      "description": "A two-layer gluten-free lemon cake filled with lemon curd and covered with lemon buttercream.",
+      "tags": [
+        "gluten-free",
+        "cake",
+        "lemon"
+      ],
+      "servings": 16,
+      "yield_noun": "2-layer cake",
+      "prep_minutes": 20,
+      "cook_minutes": 32,
+      "image": "https://www.mamagourmand.com/wp-content/uploads/2024/04/almond-flour-lemon-cake-recipe.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "gluten-free-naan-bread",
+      "title": "Gluten-Free Naan Bread",
+      "description": "Soft gluten-free naan made with yogurt, yeast, and a skillet-fried dough.",
+      "tags": [
+        "gluten-free",
+        "bread"
+      ],
+      "servings": 8,
+      "yield_noun": "pieces of naan",
+      "prep_minutes": 45,
+      "cook_minutes": 10,
+      "image": "https://www.glutenfreepalate.com/wp-content/uploads/2022/08/gluten-free-naan-process.png.webp",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "gluten-free-oatmeal-chip-bars",
+      "title": "Gluten-Free Oatmeal Chip Bars",
+      "description": "Hearty gluten-free oat bars made with bananas, peanut butter, butterscotch chips, and chocolate chips.",
+      "tags": [
+        "gluten-free",
+        "oats",
+        "bars"
+      ],
+      "servings": 36,
+      "yield_noun": "3 dozen bars",
+      "prep_minutes": 20,
+      "cook_minutes": 25,
+      "image": "https://flavorwalk.com/wp-content/uploads/2022/03/Sliced-oatmeal-chocolate-chip-bars-on-cutting-board-a.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "gluten-free-peach-crisp",
+      "title": "Gluten-Free Peach Crisp",
+      "description": "A juicy peach filling topped with a thick, buttery gluten-free oat and pecan crumble.",
+      "tags": [
+        "gluten-free",
+        "peach",
+        "dessert"
+      ],
+      "servings": 8,
+      "yield_noun": "crisp",
+      "prep_minutes": 20,
+      "cook_minutes": 45,
+      "image": "https://s3.us-east-2.amazonaws.com/pfimg1/012/d9/c7/d9c7b7f672c6673f72357b47b0936939_1280m.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "gluten-free-peanut-butter-brownies",
+      "title": "Gluten-Free Peanut Butter Brownies",
+      "description": "Chewy gluten-free peanut butter brownies with chocolate chips.",
+      "tags": [
+        "gluten-free",
+        "brownies",
+        "peanut butter"
+      ],
+      "servings": 9,
+      "yield_noun": "brownies",
+      "prep_minutes": 15,
+      "cook_minutes": 40,
+      "image": "https://www.celiachiaitalia.com/writable/uploads/upload/images/articoli_import/brownies-al-burro-di-arachidi.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "gluten-free-sandwich-bread",
+      "title": "Gluten-Free Sandwich Bread",
+      "description": "A tender, high-rising gluten-free sandwich loaf made with milk, butter, eggs, and xanthan gum.",
+      "tags": [
+        "gluten-free",
+        "bread",
+        "sandwich"
+      ],
+      "servings": 12,
+      "yield_noun": "1 loaf",
+      "prep_minutes": 75,
+      "cook_minutes": 42,
+      "image": "https://www.glutenfreepalate.com/wp-content/uploads/2021/07/Gluten-Free-Bread-Steps.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
     },
     {
       "slug": "grilled-bruschetta-chicken",
@@ -74,6 +589,104 @@
       "added": "2026-08-27"
     },
     {
+      "slug": "honey-salsa-chicken",
+      "title": "Honey Salsa Chicken",
+      "description": "Chicken baked in a sweet, tangy honey-salsa sauce and served over rice.",
+      "tags": [
+        "chicken",
+        "instant pot"
+      ],
+      "servings": 10,
+      "yield_noun": "2 meals for 5 people",
+      "prep_minutes": 10,
+      "cook_minutes": 60,
+      "image": "https://www.workingagainstgravity.com/media/lmgksahz/cheesy-salsa-roja-smothered-chicken.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "hot-wassail",
+      "title": "Hot Wassail",
+      "description": "A warm holiday drink combining apple cider, orange juice, pineapple juice, cinnamon, and cloves.",
+      "tags": [
+        "drink",
+        "holiday",
+        "apple"
+      ],
+      "servings": 12,
+      "yield_noun": "servings",
+      "prep_minutes": 5,
+      "cook_minutes": 30,
+      "image": "https://houseofnasheats.com/wp-content/uploads/2021/12/Wassail-Recipe-5-720x1079.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "instant-pot-chicken-cordon-bleu-casserole",
+      "title": "Instant Pot Chicken Cordon Bleu Casserole",
+      "description": "A creamy Instant Pot pasta casserole with chicken, ham, Swiss, Gouda, and toasted panko.",
+      "tags": [
+        "chicken",
+        "pasta",
+        "instant pot"
+      ],
+      "servings": 6,
+      "yield_noun": "casserole",
+      "prep_minutes": 10,
+      "cook_minutes": 12,
+      "image": "https://art.whisk.com/image/upload/fl_progressive%2Ch_600%2Cw_800%2Cc_fill/v1761371890574/recipe/42c8193eda9e4e0169d71d9584c9a829.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "italian-patties",
+      "title": "Italian Patties",
+      "description": "An Italian-seasoned ground-beef mixture with bread crumbs, milk, Parmesan, and onion salt.",
+      "tags": [
+        "beef",
+        "italian"
+      ],
+      "servings": 4,
+      "yield_noun": "patties",
+      "image": "https://img.sndimg.com/food/image/upload/f_auto%2Cc_thumb%2Cq_55%2Cw_960/v1/img/recipes/21/88/57/picx8EuII.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "jailhouse-rice-sausage-casserole",
+      "title": "Jailhouse Rice and Sausage Casserole",
+      "description": "A sausage-and-rice casserole with celery, almonds, broth, and cream soup.",
+      "tags": [
+        "sausage",
+        "rice",
+        "casserole"
+      ],
+      "servings": 12,
+      "yield_noun": "servings",
+      "prep_minutes": 20,
+      "cook_minutes": 80,
+      "image": "https://4.bp.blogspot.com/-d3tYe_7linE/WwWIP3SPjRI/AAAAAAAAwbs/LFPHVL61YsY3U48qqAvfBXAXSJZXQU9jwCEwYBhgL/s16000/jailhouse%2Brice%2Brecipe.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "jalapeno-popper-dip",
+      "title": "Jalapeño Popper Dip",
+      "description": "A warm, creamy jalapeño dip topped with Parmesan-seasoned panko breadcrumbs.",
+      "tags": [
+        "dip",
+        "appetizer",
+        "jalapeno"
+      ],
+      "servings": 12,
+      "yield_noun": "servings",
+      "prep_minutes": 10,
+      "cook_minutes": 20,
+      "image": "https://www.oliveandmango.com/images/uploads/2025_02_07_jalapeno_popper_dip_5.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
       "slug": "kevins-korean-bbq-style-chicken-clone-no-gochujang",
       "title": "Kevin's Korean BBQ-Style Chicken Clone",
       "description": "",
@@ -96,6 +709,88 @@
       "added": "2026-08-27"
     },
     {
+      "slug": "mini-meat-loaf",
+      "title": "Mini Meat Loaf",
+      "description": "A simple meat loaf made with ground beef, oats, ketchup, and onion soup mix; the photographed page also includes a half-recipe for mini loaves.",
+      "tags": [
+        "beef",
+        "slow cooker"
+      ],
+      "servings": 8,
+      "yield_noun": "mini meat loaves",
+      "prep_minutes": 15,
+      "cook_minutes": 330,
+      "image": "https://www.thereciperebel.com/wp-content/uploads/2022/07/crockpot-meatloaf-TRR-1200-15-of-48.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "orange-fluff-salad",
+      "title": "Orange Fluff Salad",
+      "description": "A simple dessert salad made with orange gelatin, whipped topping, cottage cheese, mandarin oranges, pineapple, and marshmallows.",
+      "tags": [
+        "dessert",
+        "salad",
+        "orange"
+      ],
+      "servings": 8,
+      "yield_noun": "salad",
+      "prep_minutes": 10,
+      "image": "https://www.allthingsmamma.com/wp-content/uploads/2021/04/orange-fluff-salad-7.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "pf-changs-chicken-lettuce-wraps",
+      "title": "P.F. Chang's Chicken Lettuce Wraps",
+      "description": "A copycat lettuce-wrap filling made with ground chicken, Asian sauces, water chestnuts, and green onions.",
+      "tags": [
+        "chicken",
+        "asian",
+        "lettuce wraps"
+      ],
+      "servings": 4,
+      "yield_noun": "lettuce wraps",
+      "prep_minutes": 5,
+      "cook_minutes": 15,
+      "image": "https://www.favfamilyrecipes.com/wp-content/uploads/2024/01/PF-Changs-Lettuce-Wraps.jpg",
+      "source_name": "Averie Cooks",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "pao-de-queijo",
+      "title": "Pão de Queijo",
+      "description": "Easy Brazilian cheese bread made with tapioca flour and queso fresco or Parmesan.",
+      "tags": [
+        "gluten-free",
+        "bread",
+        "cheese",
+        "brazilian"
+      ],
+      "servings": 24,
+      "yield_noun": "24 mini cheese breads",
+      "prep_minutes": 10,
+      "cook_minutes": 20,
+      "image": "https://i.pinimg.com/originals/0e/f1/b3/0ef1b33bbb2fe17ccbc5fda217709d92.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "peanut-butter-candy",
+      "title": "Peanut Butter Candy",
+      "description": "No-bake peanut butter candy made with Rice Krispies, powdered sugar, and chocolate almond bark.",
+      "tags": [
+        "peanut butter",
+        "candy",
+        "no-bake"
+      ],
+      "servings": 12,
+      "yield_noun": "9-by-13-inch pan of candy",
+      "image": "https://www.onceuponachef.com/images/2025/06/Peanut-Butter-Fudge-Step-5.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
       "slug": "praline-pecans",
       "title": "Praline Pecans",
       "description": "Buttery southern-style praline pecans made on the stovetop. Sugar and butter coat pecan halves until they harden into crunchy, candy-like clusters.",
@@ -111,6 +806,137 @@
       "image": "https://wearychef.com/wp-content/uploads/2022/12/Adobe_20221220_114011.jpg",
       "source_name": "The Weary Chef",
       "added": "2026-08-23"
+    },
+    {
+      "slug": "pumpkin-apple-streusel-muffins",
+      "title": "Pumpkin Apple Streusel Muffins",
+      "description": "Pumpkin muffins with finely chopped apples and a cinnamon streusel topping.",
+      "tags": [
+        "muffins",
+        "pumpkin",
+        "apple"
+      ],
+      "servings": 24,
+      "yield_noun": "muffins",
+      "prep_minutes": 20,
+      "cook_minutes": 35,
+      "image": "https://s3.us-east-2.amazonaws.com/pfimg1/012/d9/c7/d9c7b7f672c6673f72357b47b0936939_1280m.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "rolo-pretzel-delights",
+      "title": "Rolo Pretzel Delights",
+      "description": "Small pretzels topped with softened Rolo caramel candies and pecan halves or more pretzels.",
+      "tags": [
+        "candy",
+        "pretzels"
+      ],
+      "servings": 24,
+      "yield_noun": "pretzel treats",
+      "image": "https://www.thirtyhandmadedays.com/wp-content/uploads/2014/10/how-to-make-rolo-pretzel-turtles.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "simple-beef-stroganoff",
+      "title": "Simple Beef Stroganoff",
+      "description": "An easy ground-beef stroganoff with egg noodles, condensed mushroom soup, and sour cream.",
+      "tags": [
+        "beef",
+        "pasta"
+      ],
+      "servings": 4,
+      "yield_noun": "servings",
+      "prep_minutes": 5,
+      "cook_minutes": 15,
+      "image": "https://www.ohlaliving.com/wp-content/uploads/2022/03/Easy-Classic-Beef-Stroganoff-Recipe-720x720.png",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "spam-fried-rice",
+      "title": "Spam Fried Rice",
+      "description": "A quick fried rice made with Spam, eggs, frozen vegetables, rice, and a savory soy-fish-sesame sauce.",
+      "tags": [
+        "rice",
+        "spam",
+        "skillet"
+      ],
+      "servings": 4,
+      "yield_noun": "servings",
+      "prep_minutes": 10,
+      "cook_minutes": 10,
+      "image": "https://rasamalaysia.com/wp-content/uploads/2012/04/spam-fried-rice3.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "strawberry-ermine-frosting",
+      "title": "Strawberry Ermine Frosting",
+      "description": "A light strawberry ermine frosting made with a cooked milk base, strawberry purée, and softened butter.",
+      "tags": [
+        "frosting",
+        "strawberry"
+      ],
+      "servings": 12,
+      "yield_noun": "about 3 cups",
+      "prep_minutes": 15,
+      "cook_minutes": 10,
+      "image": "https://mydanishkitchen.com/wp-content/uploads/2013/05/strawberry-meringue.jpg?w=848",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "teriyaki-turkey-rice-bowl",
+      "title": "Teriyaki Turkey Rice Bowl",
+      "description": "Ground turkey, broccoli, and carrots served over rice with a homemade teriyaki sauce.",
+      "tags": [
+        "turkey",
+        "rice",
+        "teriyaki"
+      ],
+      "servings": 5,
+      "yield_noun": "servings",
+      "prep_minutes": 15,
+      "cook_minutes": 20,
+      "image": "https://www.yellowblissroad.com/wp-content/uploads/2018/12/Teriyaki-Turkey-Rice-Bowls-4-of-7.jpg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "thai-chicken-lettuce-wraps",
+      "title": "Thai Chicken Lettuce Wraps",
+      "description": "Thai-inspired chicken lettuce wraps with shredded vegetables and a sweet chili-peanut sauce.",
+      "tags": [
+        "chicken",
+        "thai",
+        "lettuce wraps"
+      ],
+      "servings": 4,
+      "yield_noun": "lettuce wraps",
+      "prep_minutes": 5,
+      "cook_minutes": 20,
+      "image": "https://cookingwithcoit.com/wp-content/uploads/2022/05/FEATURE_Thai-Chicken-Lettuce-Wraps.jpg",
+      "source_name": "Tastes Better From Scratch",
+      "added": "2026-08-27"
+    },
+    {
+      "slug": "zuppa-toscana-soup",
+      "title": "Zuppa Toscana Soup",
+      "description": "A hearty soup with Italian sausage, bacon, potatoes, kale, and cream.",
+      "tags": [
+        "soup",
+        "sausage",
+        "potatoes"
+      ],
+      "servings": 8,
+      "yield_noun": "servings",
+      "prep_minutes": 15,
+      "cook_minutes": 35,
+      "image": "https://vliet.me/wp-content/uploads/2025/02/2510.jpeg",
+      "source_name": "Personal cookbook photo",
+      "added": "2026-08-27"
     }
   ]
 }
